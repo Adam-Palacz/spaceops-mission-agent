@@ -202,6 +202,7 @@ class GroundTruthRecord(ContractBase):
     mission_id: str = Field(..., min_length=1)
     dataset_id: str = Field(..., min_length=1)
     segment_id: str | None = None
+    channel: str | None = None
     time_range_start: str | None = None
     time_range_end: str | None = None
     label_kind: Literal["anomaly", "rare_nominal", "telecommand", "reference_answer"]
@@ -217,7 +218,7 @@ class GroundTruthRecord(ContractBase):
     def reject_blank_required(cls, value: str, info: Any) -> str:
         return require_non_blank(value, info.field_name or "field")
 
-    @field_validator("segment_id", "time_range_start", "time_range_end")
+    @field_validator("segment_id", "channel", "time_range_start", "time_range_end")
     @classmethod
     def normalize_optional(cls, value: str | None) -> str | None:
         return _normalize_optional_str(value)
@@ -559,7 +560,7 @@ class GroundTruthStore:
             if dataset_ids is not None
             else None
         )
-        if norm_mission is not None and norm_datasets is None:
+        if (norm_mission is None) != (norm_datasets is None):
             return []
 
         labels_by_key: dict[

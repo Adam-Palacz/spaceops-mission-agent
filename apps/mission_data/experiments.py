@@ -128,14 +128,23 @@ def resolve_split(
     }
 
 
-def require_reported_run(experiment_id: str) -> ExperimentRecord:
-    """AV2 cannot start a reported run without a registry id."""
-    cleaned = require_non_blank(experiment_id, "experiment_id")
+def require_reported_run(
+    experiment_id: str,
+    code_revision: str,
+    *,
+    path: Path | None = None,
+) -> ExperimentRecord:
+    """Resolve one reported run by the same id and revision as the pinned split."""
+    cleaned_id = require_non_blank(experiment_id, "experiment_id")
+    cleaned_revision = require_non_blank(code_revision, "code_revision")
+    experiments = load_experiment_registry(path).experiments
+    if not any(item.experiment_id == cleaned_id for item in experiments):
+        raise ExperimentError("a reported run needs a registry id")
     matches = [
         item
-        for item in load_experiment_registry().experiments
-        if item.experiment_id == cleaned
+        for item in experiments
+        if item.experiment_id == cleaned_id and item.code_revision == cleaned_revision
     ]
-    if not matches:
-        raise ExperimentError("a reported run needs a registry id")
+    if len(matches) != 1:
+        raise ExperimentError("experiment id and revision do not resolve one split")
     return matches[0]

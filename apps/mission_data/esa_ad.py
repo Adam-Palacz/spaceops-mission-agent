@@ -27,7 +27,6 @@ DEFAULT_ESA_AD_MANIFEST = (
     REPO_ROOT / "data" / "mission_registry" / "esa_ad_manifest.json"
 )
 DEFAULT_ESA_AD_LOOKALIKE_DIR = REPO_ROOT / "tests" / "fixtures" / "esa_ad_lookalike"
-SLICE_CHANNEL = "channel_1"
 MISSION3_OVERRIDE = "override: Mission3 included in benchmark score"
 
 
@@ -137,20 +136,10 @@ def iter_lookalike_events(
     mission = _mission(active, mission_key)
     dataset_id = lookalike_dataset_id(mission.dataset_id)
     active_registry = registry or load_registry()
-    registered = active_registry.require(active.mission_id, dataset_id, SLICE_CHANNEL)
-    provenance = ProvenanceRecord(
-        mission_id=active.mission_id,
-        dataset_id=dataset_id,
-        license_spdx=registered.license_spdx,
-        source_url=f"fixture:tests/fixtures/esa_ad_lookalike/{mission_key}",
-        sample_kind=registered.sample_kind,
-        version="lookalike-v1",
-    )
-    if provenance.sample_kind != "synthetic":
-        raise AdapterError("ESA-AD lookalike must stay synthetic")
     path = (source_dir or DEFAULT_ESA_AD_LOOKALIKE_DIR) / mission_key / "telemetry.csv"
     if not path.is_file():
         raise AdapterError(f"lookalike slice {mission_key} has no telemetry.csv")
+    provenance = None
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames is None:
@@ -162,8 +151,20 @@ def iter_lookalike_events(
             raise AdapterError(f"ESA-AD telemetry cannot carry labels: {forbidden}")
         for index, row in enumerate(reader):
             channel = (row.get("channel") or "").strip()
-            if channel != SLICE_CHANNEL:
-                raise AdapterError(f"unexpected ESA-AD slice channel {channel}")
+            registered = active_registry.require(active.mission_id, dataset_id, channel)
+            if registered.kind != "numeric":
+                raise AdapterError(f"{channel} is not a numeric ESA-AD channel")
+            if provenance is None:
+                provenance = ProvenanceRecord(
+                    mission_id=active.mission_id,
+                    dataset_id=dataset_id,
+                    license_spdx=registered.license_spdx,
+                    source_url=f"fixture:tests/fixtures/esa_ad_lookalike/{mission_key}",
+                    sample_kind=registered.sample_kind,
+                    version="lookalike-v1",
+                )
+                if provenance.sample_kind != "synthetic":
+                    raise AdapterError("ESA-AD lookalike must stay synthetic")
             yield TelemetryEventV1(
                 event_id=f"{dataset_id}:{channel}:{index}",
                 ts=normalize_opssat_timestamp(row.get("timestamp") or ""),
@@ -256,6 +257,7 @@ def _annotation_record(
     return GroundTruthRecord(
         mission_id=mission_id,
         dataset_id=dataset_id,
+        channel=channel,
         time_range_start=start,
         time_range_end=end,
         label_kind=label_kind,
@@ -442,17 +444,24 @@ def _slice_csv_files(root: Path) -> list[Path]:
     return files
 
 
+def _md5_file(path: Path) -> str:
+    digest = hashlib.md5()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def _file_record(root: Path, path: Path) -> SliceFileRecord:
-    payload = path.read_bytes()
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.reader(handle)
         next(reader, None)
         row_count = sum(1 for row in reader if any(cell.strip() for cell in row))
     return SliceFileRecord(
         relative_path=path.relative_to(root).as_posix(),
-        md5=hashlib.md5(payload).hexdigest(),
+        md5=_md5_file(path),
         row_count=row_count,
-        byte_count=len(payload),
+        byte_count=path.stat().st_size,
     )
 
 
@@ -505,7 +514,7 @@ def verify_slice_import(manifest: SliceImportManifest, source_dir: Path) -> None
         path = source_dir / record.relative_path
         if not path.is_file():
             raise AdapterError(f"slice file missing: {record.relative_path}")
-        actual = hashlib.md5(path.read_bytes()).hexdigest()
+        actual = _md5_file(path)
         if actual != record.md5:
             raise AdapterError(f"checksum mismatch for {record.relative_path}")
 
@@ -523,6 +532,13 @@ def replay_slice_event_ids(
     if replay.mission_id != manifest.mission_id:
         raise AdapterError("replay mission does not match the import manifest")
     verify_slice_import(manifest, source_dir)
+    recorded = {record.relative_path for record in manifest.files}
+    allowed = set(manifest.dataset_ids)
+    for dataset_id in replay.dataset_ids:
+        if dataset_id not in allowed:
+            raise AdapterError(
+                f"replay dataset is not in the import manifest: {dataset_id}"
+            )
     start = normalize_opssat_timestamp(replay.time_range_start)
     end = normalize_opssat_timestamp(replay.time_range_end)
     if start > end:
@@ -530,11 +546,11 @@ def replay_slice_event_ids(
     event_ids: list[str] = []
     for dataset_id in replay.dataset_ids:
         mission_key = dataset_id.removeprefix("esa-ad-").removesuffix("-lookalike")
-        for event in iter_lookalike_events(mission_key, source_dir=source_dir):
-            if start <= event.ts <= end:
-                event_ids.append(event.event_id)
-        categorical = source_dir / mission_key / "categorical.csv"
-        if categorical.is_file():
+        if f"{mission_key}/telemetry.csv" in recorded:
+            for event in iter_lookalike_events(mission_key, source_dir=source_dir):
+                if start <= event.ts <= end:
+                    event_ids.append(event.event_id)
+        if f"{mission_key}/categorical.csv" in recorded:
             for event in iter_lookalike_categorical(mission_key, source_dir=source_dir):
                 if start <= event.ts <= end:
                     event_ids.append(event.event_id)

@@ -15,10 +15,12 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field
 
 from apps.mission_data.egress import (
+    EgressContext,
     EgressRequest,
     evaluate_egress,
     is_loopback_endpoint,
     load_egress_approvals,
+    protected_egress_scope,
 )
 from apps.mission_data.isolation import (
     InvestigationTelemetryView,
@@ -30,6 +32,8 @@ from apps.mission_data.opssat_ad import (
     DEFAULT_LOOKALIKE_DIR,
     OPSSAT_AD_LOOKALIKE_DATASET_ID,
     import_opssat_ad,
+    load_opssat_ad_manifest,
+    published_version,
 )
 from apps.mission_data.registry import MissionRegistry, load_registry
 
@@ -77,6 +81,13 @@ def require_report_channels(
         raise CitationError(
             f"report cites channels the telemetry tool did not return: {extra}"
         )
+    if queried_channels and not any(
+        re.search(
+            rf"(?<![A-Za-z0-9_]){re.escape(channel)}(?![A-Za-z0-9_])", report_text
+        )
+        for channel in queried_channels
+    ):
+        raise CitationError("report does not cite a queried channel")
 
 
 def _markdown_table(rows: list[dict]) -> str:
@@ -204,17 +215,19 @@ def run_opssat_ad_licensed_local_pass(
         raise CitationError("prompt must not carry ground-truth words")
     active_registry = registry or load_registry()
     policy = load_egress_approvals()
+    version = published_version(load_opssat_ad_manifest().zenodo_record_id)
+    payload_fields = {"channel": True, "ts": True, "value": True, "unit": True}
     decision = evaluate_egress(
         EgressRequest(
             data_class="historical_public",
             dataset_ids=[OPSSAT_AD_DATASET_ID],
-            version_or_checksum=f"zenodo-{bundle.report.zenodo_doi}",
+            version_or_checksum=version,
             purpose="rd2.3-readonly-local-pass",
             provider="local",
             endpoint_url=endpoint,
             model_id=model,
             processing_kind="chat_completion",
-            payload_fields={"channel": True, "ts": True, "value": True, "unit": True},
+            payload_fields=payload_fields,
             outbound_text=prompt,
             contains_ground_truth=False,
             local_only=True,
@@ -224,7 +237,18 @@ def run_opssat_ad_licensed_local_pass(
         raise CitationError(
             f"egress denied the local model call: {decision.decision.reason_code}"
         )
-    report_text = complete(endpoint, model, prompt)
+    context = EgressContext(
+        data_class="historical_public",
+        dataset_ids=[OPSSAT_AD_DATASET_ID],
+        version_or_checksum=version,
+        purpose="rd2.3-readonly-local-pass",
+        processing_kind="chat_completion",
+        payload_fields=payload_fields,
+        contains_ground_truth=False,
+        local_only=True,
+    )
+    with protected_egress_scope(context):
+        report_text = complete(endpoint, model, prompt)
     if not isinstance(report_text, str) or not report_text.strip():
         raise CitationError("local model returned an empty report")
     report_text = report_text.strip()
