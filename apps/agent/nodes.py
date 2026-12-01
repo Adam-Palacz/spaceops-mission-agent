@@ -517,6 +517,7 @@ def investigate(state: AgentState) -> dict:
     start = payload.get("time_range_start") or "2025-02-14T09:00:00Z"
     end = payload.get("time_range_end") or "2025-02-14T11:00:00Z"
     channels = payload.get("channels")
+    mission_id, dataset_ids = _mission_scope(payload)
     # Tool call + audit (S1.9) + span per tool (S1.10)
     tracer = get_tracer("apps.agent")
     telemetry_args = {
@@ -524,11 +525,19 @@ def investigate(state: AgentState) -> dict:
         "time_range_end": end,
         "channels": channels if isinstance(channels, list) else [],
     }
+    if mission_id is not None:
+        telemetry_args["mission_id"] = mission_id
+    if dataset_ids is not None:
+        telemetry_args["dataset_ids"] = dataset_ids
     with tracer.start_as_current_span("mcp.query_telemetry") as sp:
         sp.set_attribute("incident_id", incident_id)
         try:
             telemetry = call_telemetry(
-                start, end, channels if isinstance(channels, list) else None
+                start,
+                end,
+                channels if isinstance(channels, list) else None,
+                mission_id=mission_id,
+                dataset_ids=dataset_ids,
             )
             telemetry_error: str | None = None
         except (
@@ -639,6 +648,28 @@ def investigate(state: AgentState) -> dict:
                     "snippet_id": f"postmortem_{chunk.get('doc_id', '')}",
                 }
             )
+    if mission_id is not None or dataset_ids is not None:
+        from apps.mission_data.failure_modes import search_failure_modes
+        from apps.mission_data.historical_cases import evidence_for_scope
+
+        for mode in search_failure_modes(subsystem):
+            hypotheses.append(f"Cited failure mode: {mode['failure_mode']}")
+            citations.append(
+                {
+                    "doc_id": mode["source_id"],
+                    "content": mode["failure_mode"],
+                    "snippet_id": f"failure_mode_{mode['mode_id']}",
+                }
+            )
+        for row in evidence_for_scope(mission_id=mission_id, dataset_ids=dataset_ids):
+            hypotheses.append(f"Historical case: {row['case_id']}")
+            citations.append(
+                {
+                    "doc_id": row["case_id"],
+                    "content": row["symptoms"][0] if row["symptoms"] else "",
+                    "snippet_id": f"historical_case_{row['case_id']}",
+                }
+            )
     if not hypotheses:
         hypotheses.append("No telemetry or KB hits; escalate for manual review.")
     evidence_codes = scan_citations_and_hypotheses(hypotheses, citations)
@@ -664,6 +695,34 @@ def investigate(state: AgentState) -> dict:
         "injection_guard_status": "ok",
         "injection_guard_reason": "",
     }
+
+
+def _mission_scope(payload: dict) -> tuple[str | None, list[str] | None]:
+    """Read a composite mission scope. A missing pair stays unscoped."""
+    mission = payload.get("mission_id")
+    datasets = payload.get("dataset_ids")
+    meta = payload.get("metadata")
+    if isinstance(meta, dict):
+        if not isinstance(mission, str) or not mission.strip():
+            raw_mission = meta.get("mission_id")
+            if isinstance(raw_mission, str):
+                mission = raw_mission
+        if datasets is None:
+            datasets = meta.get("dataset_ids")
+            if datasets is None and isinstance(meta.get("dataset_id"), str):
+                datasets = [meta["dataset_id"]]
+    mission_id = (
+        mission.strip() if isinstance(mission, str) and mission.strip() else None
+    )
+    if isinstance(datasets, str) and datasets.strip():
+        dataset_ids: list[str] | None = [datasets.strip()]
+    elif isinstance(datasets, list):
+        dataset_ids = [str(item).strip() for item in datasets if str(item).strip()]
+    else:
+        dataset_ids = None
+    if mission_id is None and dataset_ids is None:
+        return None, None
+    return mission_id, dataset_ids
 
 
 def _should_escalate(state: AgentState) -> tuple[bool, str]:

@@ -92,7 +92,7 @@ RD2.3 evidence is a read-only lookalike pass: no model, no real OPSSAT-AD file, 
 | `docs/project-overview.md` | drop from canon | The file stays untracked and is not a source. Use MASTER, the phase boards, and the engineering book. |
 | RD3.2, RD3.3, RD4, AV1–AV6 | defer | The RD3.1 lookalike already on the branch stays. Do not download the ESA-AD archives. Do not start those later tasks until RD2.3 has a model-backed report on licensed data, or a later written waiver. |
 
-The licensed report was stored later on 2026-11-27 ([RD2.3 evidence](evidence/RD2.3-licensed-local-2026-11-27.json)). That satisfies the deferral condition. Those tasks stay Todo until they are started. The ESA-AD archives stay downloaded nowhere in this repo.
+The licensed report was stored later on 2026-11-27 ([RD2.3 evidence](evidence/RD2.3-licensed-local-2026-11-27.json)). That satisfies the deferral condition. RD3.2, RD3.3, and RD4 later closed on the lookalike and on cited records. AV1.1 is Done. The ESA-AD archives stay downloaded nowhere in this repo, and the phase exit stays open.
 
 ## Required execution evidence
 

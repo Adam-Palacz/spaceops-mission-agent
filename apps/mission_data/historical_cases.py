@@ -18,6 +18,8 @@ from apps.mission_data.isolation import PredictionRecord
 from apps.mission_data.provenance import require_non_blank
 from apps.mission_data.registry import REPO_ROOT
 
+HISTORICAL_CASE_MISSION_ID = "lab-synthetic"
+HISTORICAL_CASE_DATASET_ID = "historical-cases-synthetic"
 CASES_ROOT = REPO_ROOT / "scoring" / "historical_cases"
 VISIBLE_DIR = CASES_ROOT / "visible"
 HIDDEN_DIR = CASES_ROOT / "hidden"
@@ -147,6 +149,23 @@ def load_visible_packets() -> list[VisiblePacket]:
             raise HistoricalCaseError(f"{case_id} visible id does not match the file")
         packets.append(packet)
     return packets
+
+
+def evidence_for_scope(
+    *,
+    mission_id: str | None,
+    dataset_ids: list[str] | None,
+) -> list[dict[str, Any]]:
+    """Visible case packets for one mission scope. A wrong scope returns nothing."""
+    if mission_id != HISTORICAL_CASE_MISSION_ID:
+        return []
+    if not dataset_ids or HISTORICAL_CASE_DATASET_ID not in dataset_ids:
+        return []
+    return [
+        _cutoff_row(packet)
+        for packet in load_visible_packets()
+        if packet.dataset_id == HISTORICAL_CASE_DATASET_ID
+    ]
 
 
 def search_visible(query: str) -> list[dict[str, Any]]:

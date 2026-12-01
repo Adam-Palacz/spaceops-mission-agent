@@ -1,6 +1,6 @@
 # 03 - Real-World Mission Data
 
-**Status:** Planned. This document does not implement the phase.
+**Status:** In progress. The exit gate is still open. This document does not close the phase.
 **Execution:** [03-real-world-mission-data/](03-real-world-mission-data/)
 
 Move analysis from the synthetic fixture to cited, isolated historical mission datasets. Two public OPS-SAT products are the first pair. They are not the same dataset and their labels do not transfer.

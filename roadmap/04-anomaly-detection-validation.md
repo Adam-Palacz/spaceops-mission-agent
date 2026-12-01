@@ -1,6 +1,6 @@
 # 04 - Anomaly Detection and Scientific Validation
 
-**Status:** Planned. This document does not implement the phase.
+**Status:** In progress. AV1.1 is registered. This document does not close the phase.
 **Execution:** [04-anomaly-detection-validation/](04-anomaly-detection-validation/)
 
 Measure detection and agent reasoning separately. Publish a comparison that is allowed to show the agent is not better than a simpler baseline.

@@ -84,6 +84,37 @@ def test_changed_checksum_fails(tmp_path: Path) -> None:
         verify_slice_import(manifest, source)
 
 
+def test_replay_ignores_a_file_added_after_import(tmp_path: Path) -> None:
+    source = tmp_path / "slice"
+    original = DEFAULT_ESA_AD_LOOKALIKE_DIR
+    for path in original.rglob("*.csv"):
+        relative = path.relative_to(original)
+        if relative.as_posix() == "mission1/categorical.csv":
+            continue
+        target = source / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(path.read_bytes())
+    manifest = commit_slice_import(
+        source,
+        tmp_path / "manifest.json",
+        code_revision=CODE_REVISION,
+        byte_budget=1_000_000,
+    )
+    replay = _replay(manifest)
+    before = replay_slice_event_ids(manifest, replay, source)
+    added = source / "mission1" / "categorical.csv"
+    added.write_text(
+        "timestamp,channel,value\n2020-01-01 00:10:00,channel_status,NOMINAL\n",
+        encoding="utf-8",
+    )
+    after = replay_slice_event_ids(manifest, replay, source)
+    assert after == before
+    assert all("channel_status" not in event_id for event_id in after)
+    unknown = replay.model_copy(update={"dataset_ids": ["esa-ad-unknown-lookalike"]})
+    with pytest.raises(AdapterError, match="not in the import manifest"):
+        replay_slice_event_ids(manifest, unknown, source)
+
+
 def test_over_budget_writes_nothing(tmp_path: Path) -> None:
     dest = tmp_path / "nested" / "manifest.json"
     with pytest.raises(AdapterError, match="exceeds the byte budget"):

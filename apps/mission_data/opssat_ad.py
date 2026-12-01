@@ -123,6 +123,11 @@ class OPSSATADManifest(ContractBase):
         return validate_source_url(value)
 
 
+def published_version(record_id: str) -> str:
+    """Version token shared by import provenance and the licensed egress check."""
+    return f"zenodo-{require_non_blank(record_id, 'zenodo_record_id')}"
+
+
 def load_opssat_ad_manifest(path: Path | None = None) -> OPSSATADManifest:
     manifest_path = path or DEFAULT_OPSSAT_AD_MANIFEST
     payload: Any = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -523,7 +528,9 @@ def import_opssat_ad(
     provenance = ProvenanceRecord(
         dataset_id=dataset_id,
         mission_id=mf.mission_id,
-        version=f"zenodo-{mf.zenodo_record_id}" if mode == "real" else "lookalike-v1",
+        version=published_version(mf.zenodo_record_id)
+        if mode == "real"
+        else "lookalike-v1",
         checksum=f"md5:{actual_md5s['segments.csv']}",
         license_spdx=license_spdx,
         source_url=source_url,
