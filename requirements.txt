@@ -23,7 +23,7 @@ alembic==1.17.1
 opentelemetry-api==1.40.0
 opentelemetry-sdk==1.40.0
 opentelemetry-exporter-otlp-proto-grpc==1.40.0
-opentelemetry-instrumentation-fastapi==0.61b0
+opentelemetry-instrumentation-fastapi==0.66b2
 
 # NATS JetStream (PS3.2 — telemetry ingest per ADR 0002)
 nats-py==2.10.0
