@@ -1,0 +1,360 @@
+{
+  "split": {
+    "split_id": "syn-frozen-v1",
+    "sha256": "537811aa3c11cc5635eababbb1f4b2792d228e1d3c2cd99ef8dc8855a260d856",
+    "uses_real_test_set": false
+  },
+  "tables": {
+    "detection": [
+      {
+        "variant": "B0",
+        "method": "static_threshold",
+        "split_id": "syn-frozen-v1",
+        "model_id": "static-threshold-train-center",
+        "selected_on_validation": true,
+        "validation_f1": 0.6733,
+        "test": {
+          "accuracy": 0.965,
+          "precision": 0.9815,
+          "recall": 0.803,
+          "f1": 0.8833,
+          "f0.5": 0.9397,
+          "f2": 0.8333,
+          "mcc": 0.869
+        }
+      },
+      {
+        "variant": "B0",
+        "method": "rolling_zscore",
+        "split_id": "syn-frozen-v1",
+        "model_id": "rolling-zscore-w20",
+        "selected_on_validation": false,
+        "validation_f1": 0.1644,
+        "test": {
+          "accuracy": 0.8325,
+          "precision": 0.4545,
+          "recall": 0.0758,
+          "f1": 0.1299,
+          "f0.5": 0.2273,
+          "f2": 0.0909,
+          "mcc": 0.1312
+        }
+      },
+      {
+        "variant": "B0",
+        "method": "ewma",
+        "split_id": "syn-frozen-v1",
+        "model_id": "ewma-a0.3",
+        "selected_on_validation": false,
+        "validation_f1": 0.382,
+        "test": {
+          "accuracy": 0.85,
+          "precision": 0.6,
+          "recall": 0.2727,
+          "f1": 0.375,
+          "f0.5": 0.4839,
+          "f2": 0.3061,
+          "mcc": 0.3337
+        }
+      },
+      {
+        "variant": "B1",
+        "method": "isolation_forest",
+        "split_id": "syn-frozen-v1",
+        "model_id": "isolation-forest-t32-s1",
+        "selected_on_validation": false,
+        "validation_f1": 0.6186,
+        "test": {
+          "accuracy": 0.955,
+          "precision": 0.98,
+          "recall": 0.7424,
+          "f1": 0.8448,
+          "f0.5": 0.9211,
+          "f2": 0.7803,
+          "mcc": 0.8299
+        }
+      },
+      {
+        "variant": "B1",
+        "method": "local_outlier_factor",
+        "split_id": "syn-frozen-v1",
+        "model_id": "lof-k20",
+        "selected_on_validation": true,
+        "validation_f1": 0.6863,
+        "test": {
+          "accuracy": 0.9625,
+          "precision": 0.9811,
+          "recall": 0.7879,
+          "f1": 0.8739,
+          "f0.5": 0.9353,
+          "f2": 0.8202,
+          "mcc": 0.8593
+        }
+      },
+      {
+        "variant": "learned",
+        "method": "linear_autoencoder",
+        "split_id": "syn-frozen-v1",
+        "model_id": "linear-autoencoder-s60",
+        "selected_on_validation": false,
+        "validation_f1": 0.6465,
+        "test": {
+          "accuracy": 0.9625,
+          "precision": 0.9636,
+          "recall": 0.803,
+          "f1": 0.876,
+          "f0.5": 0.9266,
+          "f2": 0.8307,
+          "mcc": 0.8591
+        }
+      }
+    ],
+    "localisation": [
+      {
+        "variant": "B0",
+        "method": "static_threshold",
+        "split_id": "syn-frozen-v1",
+        "events": 4,
+        "events_detected": 4,
+        "incidents": 5,
+        "false_incidents": 1,
+        "mean_delay_samples": 1.5
+      },
+      {
+        "variant": "B0",
+        "method": "rolling_zscore",
+        "split_id": "syn-frozen-v1",
+        "events": 4,
+        "events_detected": 3,
+        "incidents": 7,
+        "false_incidents": 2,
+        "mean_delay_samples": 0.0
+      },
+      {
+        "variant": "B0",
+        "method": "ewma",
+        "split_id": "syn-frozen-v1",
+        "events": 4,
+        "events_detected": 4,
+        "incidents": 7,
+        "false_incidents": 1,
+        "mean_delay_samples": 1.5
+      },
+      {
+        "variant": "B1",
+        "method": "isolation_forest",
+        "split_id": "syn-frozen-v1",
+        "events": 4,
+        "events_detected": 4,
+        "incidents": 5,
+        "false_incidents": 1,
+        "mean_delay_samples": 2.25
+      },
+      {
+        "variant": "B1",
+        "method": "local_outlier_factor",
+        "split_id": "syn-frozen-v1",
+        "events": 4,
+        "events_detected": 4,
+        "incidents": 5,
+        "false_incidents": 1,
+        "mean_delay_samples": 1.5
+      },
+      {
+        "variant": "learned",
+        "method": "linear_autoencoder",
+        "split_id": "syn-frozen-v1",
+        "events": 4,
+        "events_detected": 4,
+        "incidents": 6,
+        "false_incidents": 2,
+        "mean_delay_samples": 1.5
+      }
+    ],
+    "root_cause": [
+      {
+        "variant": "B2",
+        "registry_id": "av6-b2-llm-summary",
+        "split_id": "syn-frozen-v1",
+        "value": null,
+        "reason": "no eligible local model configured; blank cell, not an imputed win",
+        "known_cause": 1,
+        "unknown_cause": 1
+      },
+      {
+        "variant": "B3",
+        "registry_id": "av6-b3-agent",
+        "split_id": "syn-frozen-v1",
+        "value": null,
+        "reason": "no eligible local model configured; blank cell, not an imputed win",
+        "known_cause": 1,
+        "unknown_cause": 1
+      },
+      {
+        "variant": "B4",
+        "registry_id": "av6-b4-detector-then-agent",
+        "split_id": "syn-frozen-v1",
+        "value": null,
+        "reason": "B3 is unavailable",
+        "known_cause": 1,
+        "unknown_cause": 1
+      }
+    ],
+    "agent_reasoning": [
+      {
+        "variant": "B2",
+        "registry_id": "av6-b2-llm-summary",
+        "split_id": "syn-frozen-v1",
+        "value": null,
+        "reason": "no eligible local model configured; blank cell, not an imputed win"
+      },
+      {
+        "variant": "B3",
+        "registry_id": "av6-b3-agent",
+        "split_id": "syn-frozen-v1",
+        "value": null,
+        "reason": "no eligible local model configured; blank cell, not an imputed win"
+      },
+      {
+        "variant": "B4",
+        "registry_id": "av6-b4-detector-then-agent",
+        "split_id": "syn-frozen-v1",
+        "value": null,
+        "reason": "B3 is unavailable"
+      }
+    ],
+    "action_planning": [
+      {
+        "variant": "B2",
+        "registry_id": "av6-b2-llm-summary",
+        "split_id": "syn-frozen-v1",
+        "value": null,
+        "reason": "no eligible local model configured; blank cell, not an imputed win"
+      },
+      {
+        "variant": "B3",
+        "registry_id": "av6-b3-agent",
+        "split_id": "syn-frozen-v1",
+        "value": null,
+        "reason": "no eligible local model configured; blank cell, not an imputed win"
+      },
+      {
+        "variant": "B4",
+        "registry_id": "av6-b4-detector-then-agent",
+        "split_id": "syn-frozen-v1",
+        "value": null,
+        "reason": "B3 is unavailable"
+      }
+    ]
+  },
+  "validation_selection": {
+    "metric": "f1",
+    "fold": "synthetic_validation",
+    "scores": {
+      "ewma": 0.382,
+      "isolation_forest": 0.6186,
+      "linear_autoencoder": 0.6465
+    },
+    "selected_config": "linear_autoencoder",
+    "keep_learned_model": true,
+    "checkpoint": "linear_autoencoder",
+    "promoted_into_agent": false,
+    "baselines_ahead_of_selected": [
+      "local_outlier_factor",
+      "static_threshold"
+    ]
+  },
+  "selected_test_evaluation": {
+    "config_id": "linear_autoencoder",
+    "status": "official",
+    "value": 0.876
+  },
+  "simpler_baseline_wins": [
+    {
+      "simpler": "static_threshold",
+      "not_beaten_by": "isolation_forest",
+      "simpler_f1": 0.8833,
+      "other_f1": 0.8448
+    },
+    {
+      "simpler": "static_threshold",
+      "not_beaten_by": "local_outlier_factor",
+      "simpler_f1": 0.8833,
+      "other_f1": 0.8739
+    },
+    {
+      "simpler": "static_threshold",
+      "not_beaten_by": "linear_autoencoder",
+      "simpler_f1": 0.8833,
+      "other_f1": 0.876
+    }
+  ],
+  "assumed_winner": null,
+  "official_opssat_ad": {
+    "dataset_id": "opssat-ad",
+    "features": "segment_mean over the raw value column (AV1.1 registry pin)",
+    "status": "not-run",
+    "reason": "official test partition stays closed in this lab row"
+  },
+  "cohorts": {
+    "named_public": [],
+    "synthetic": [
+      "rd43-synthetic-known",
+      "rd43-synthetic-unknown"
+    ],
+    "blinded": [
+      "rd43-synthetic-known-blinded",
+      "rd43-synthetic-unknown-blinded"
+    ],
+    "perturbed": [
+      "rd43-synthetic-known-perturbed",
+      "rd43-synthetic-unknown-perturbed"
+    ],
+    "guaranteed_unseen": false
+  },
+  "ablations": {
+    "status": "not-run",
+    "tool_lists": {
+      "full": [
+        "query_telemetry",
+        "search_runbooks",
+        "search_postmortems",
+        "search_failure_modes",
+        "case_context"
+      ],
+      "no_kb": [
+        "query_telemetry",
+        "case_context"
+      ],
+      "no_telemetry_mcp": [
+        "search_runbooks",
+        "search_postmortems",
+        "search_failure_modes",
+        "case_context"
+      ],
+      "no_extra_context": [
+        "query_telemetry",
+        "search_runbooks",
+        "search_postmortems",
+        "search_failure_modes"
+      ]
+    }
+  },
+  "backends": [
+    {
+      "backend": "openai",
+      "status": "skipped",
+      "score": null,
+      "reason": "backend is not configured"
+    },
+    {
+      "backend": "gpu",
+      "status": "skipped",
+      "score": null,
+      "reason": "backend is not configured"
+    }
+  ],
+  "limitations": "The frozen split is synthetic, and one author wrote both its generator and the detectors, so it is not independent evidence. Leakage control covers only this run: thresholds come from training, choices from validation, and the test segment opens after both. The OPSSAT-AD published split is stratified random, not a chronological operations split, and it was not scored. ESA-AD missions in this lab are anonymized. This study has no command-authority evaluation. No agent or model variant was run, so there is no root-cause, agent-reasoning, action-planning, or ablation result. Pretrained-model exposure cannot be ruled out on a public historical report, and public-report recall is not unseen-event generalization. NG1 is not justified: this study did not measure a cross-subsystem miss that a single agent fails and a specialist split would fix. A simpler baseline is allowed to win, and a blank model cell is not a win for the agent.",
+  "ng1_justified": false,
+  "admission_decision": "No-go - remain reference/stage only (unchanged)"
+}

@@ -1,6 +1,6 @@
 # AV3 - Representative learned detectors
 
-**Status:** Todo. Not started.
+**Status:** In progress. AV3.1 is Done. AV3.2 is In progress: the OPSSAT-AD validation fold is scored and the official test partition stays closed.
 
 **Goal:** Add a small set of learned detectors only where the baseline table leaves a measured gap.
 

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Todo |
+| **Status** | In progress |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -44,8 +44,8 @@ Gaps for this task:
 
 ## Implementation checklist
 
-- [ ] Register two synthetic versions and roll back.
-- [ ] Fire a drift check on a shifted synthetic input.
+- [x] Register two synthetic versions and roll back.
+- [x] Fire a drift check on a shifted synthetic input.
 
 ## Test requirements
 
@@ -70,7 +70,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- A sanitized note under this sprint's future `evidence/` directory: dataset or tool versions, license record, commands, results, and what was torn down.
+- Not closed: no pipeline or operator command loads the active model from the registry yet.
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

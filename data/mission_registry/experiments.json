@@ -17,6 +17,22 @@
         }
       ],
       "seed": null
+    },
+    {
+      "experiment_id": "opssat-ad-published-train-flag",
+      "dataset_id": "opssat-ad",
+      "checksum": "c12fb83863afa4463dec07303a20bb14",
+      "split_name": "exploratory",
+      "split_basis": "stratified_random",
+      "role": "exploratory",
+      "code_revision": "av2-handcrafted",
+      "feature_set": [
+        {"name": "std", "column": "std", "uses_test_segment_statistics": false},
+        {"name": "kurtosis", "column": "kurtosis", "uses_test_segment_statistics": false},
+        {"name": "diff_var", "column": "diff_var", "uses_test_segment_statistics": false},
+        {"name": "n_peaks", "column": "n_peaks", "uses_test_segment_statistics": false}
+      ],
+      "seed": 20261222
     }
   ]
 }

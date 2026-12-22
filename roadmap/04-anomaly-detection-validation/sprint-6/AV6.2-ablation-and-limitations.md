@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Todo |
+| **Status** | In progress |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -44,9 +44,9 @@ Gaps for this task:
 
 ## Implementation checklist
 
-- [ ] Add the ablation flags.
-- [ ] Write the limitations section.
-- [ ] State whether NG1 is justified by a measured cross-subsystem miss.
+- [x] Add the ablation flags.
+- [x] Write the limitations section.
+- [x] State whether NG1 is justified by a measured cross-subsystem miss.
 
 ## Test requirements
 
@@ -75,7 +75,7 @@ Report AV5 identity-only and blinded no-evidence controls and full-evidence delt
 
 ## Required execution evidence
 
-- A sanitized note under this sprint's future `evidence/` directory: dataset or tool versions, license record, commands, results, and what was torn down.
+- Not closed: the ablations have not been run against any model. Lab report so far: [evidence/AV6-lab-report-2026-12-22.json](evidence/AV6-lab-report-2026-12-22.json).
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

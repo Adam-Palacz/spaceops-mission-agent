@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Todo |
+| **Status** | In progress |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -44,8 +44,8 @@ Gaps for this task:
 
 ## Implementation checklist
 
-- [ ] Define the incident payload.
-- [ ] Deduplicate overlapping synthetic windows.
+- [x] Define the incident payload.
+- [x] Deduplicate overlapping synthetic windows.
 - [ ] Show one agent run started from a detector incident in the read-only profile.
 
 ## Test requirements
@@ -71,7 +71,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- A sanitized note under this sprint's future `evidence/` directory: dataset or tool versions, license record, commands, results, and what was torn down.
+- Not closed: no real agent run has started from a detector incident; the test uses a stub starter.
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

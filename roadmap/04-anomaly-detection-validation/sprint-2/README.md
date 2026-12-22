@@ -1,6 +1,6 @@
 # AV2 - Statistical and classical baselines
 
-**Status:** Todo. Not started.
+**Status:** In progress. AV2.1 is Done. AV2.2 is In progress: the official row is not-run.
 
 **Goal:** Put thresholds, EWMA, isolation forest, and local outlier factor behind one detector interface.
 

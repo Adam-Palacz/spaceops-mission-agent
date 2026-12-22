@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    "AV3.1"
+  ],
+  "result": "linear_autoencoder_trains_on_synthetic_split",
+  "selected": [
+    "linear_autoencoder"
+  ],
+  "rejected": [
+    "lstm_autoencoder",
+    "temporal_cnn",
+    "transformer"
+  ],
+  "onnx_export": "skipped",
+  "command": "python -m pytest tests/test_validation_av3.py -q",
+  "limits": "One hidden unit on a univariate synthetic series.",
+  "date": "2026-12-22",
+  "raw_samples_stored": false,
+  "external_model": false,
+  "torn_down": "none",
+  "admission_decision": "No-go - remain reference/stage only (unchanged)"
+}

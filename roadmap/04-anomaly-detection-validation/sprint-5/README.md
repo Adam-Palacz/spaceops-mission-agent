@@ -1,6 +1,6 @@
 # AV5 - Agent reasoning benchmark
 
-**Status:** Todo. Not started.
+**Status:** In progress. AV5.1 is In progress. AV5.2 is Todo: no agent run has been scored.
 
 **Goal:** Score the current single agent on investigation quality, separate from whether a detector fired.
 

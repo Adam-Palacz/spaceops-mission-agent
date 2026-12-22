@@ -1,6 +1,6 @@
 # AV6 - Comparative study
 
-**Status:** Todo. Not started.
+**Status:** In progress. B0 and B1 are scored on the synthetic split. B2 to B4 and the ablations are not run.
 
 **Goal:** Compare operations baselines, classical detection, a standalone LLM, the current agent, and the hybrid path on shared scenarios.
 

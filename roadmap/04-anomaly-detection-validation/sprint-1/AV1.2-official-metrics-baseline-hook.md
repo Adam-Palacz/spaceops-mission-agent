@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Todo |
+| **Status** | Done |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -44,9 +44,9 @@ Gaps for this task:
 
 ## Implementation checklist
 
-- [ ] Name the metrics and their citations.
-- [ ] Test them on a hand-computed toy confusion pattern.
-- [ ] Document the baseline hook the later detectors must call.
+- [x] Name the metrics and their citations.
+- [x] Test them on a hand-computed toy confusion pattern.
+- [x] Document the baseline hook the later detectors must call.
 
 ## Test requirements
 
@@ -71,7 +71,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- A sanitized note under this sprint's future `evidence/` directory: dataset or tool versions, license record, commands, results, and what was torn down.
+- Sanitized note: [evidence/AV1.2-official-metrics-2026-12-22.json](evidence/AV1.2-official-metrics-2026-12-22.json).
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Todo |
+| **Status** | Done |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -46,9 +46,9 @@ Gaps for this task:
 
 ## Implementation checklist
 
-- [ ] Define the interface and the three methods.
-- [ ] Test each on a synthetic step change.
-- [ ] Show a training-only fit.
+- [x] Define the interface and the three methods.
+- [x] Test each on a synthetic step change.
+- [x] Show a training-only fit.
 
 ## Test requirements
 
@@ -73,7 +73,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- A sanitized note under this sprint's future `evidence/` directory: dataset or tool versions, license record, commands, results, and what was torn down.
+- Sanitized note: [evidence/AV2.1-detectors-2026-12-22.json](evidence/AV2.1-detectors-2026-12-22.json).
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done
