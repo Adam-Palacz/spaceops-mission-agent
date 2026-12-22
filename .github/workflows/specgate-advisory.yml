@@ -49,10 +49,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          MESSAGE="$(printf '%s\n\n%s' "$PR_TITLE" "$PR_BODY")"
           specgate review \
-            --message "${PR_TITLE}
-
-${PR_BODY}" \
+            --message "$MESSAGE" \
             --base "$BASE_SHA" \
             --head "$HEAD_SHA" \
             --approved-base "$BASE_SHA"
