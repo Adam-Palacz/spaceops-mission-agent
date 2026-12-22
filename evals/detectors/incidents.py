@@ -9,10 +9,12 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from pathlib import Path
 
 from apps.mission_data.isolation import READONLY_TOOL_PROFILE
 
 from evals.detectors.base import DetectorError, ScoredWindow, as_finite
+from evals.detectors.registry import load_active_model
 
 AgentStarter = Callable[[str, dict[str, object]], dict[str, object]]
 
@@ -179,3 +181,31 @@ def start_readonly_agent(
         "run_id": result.get("run_id"),
         "authorizes_action": False,
     }
+
+
+def pipeline_starter(incident_id: str, payload: dict[str, object]) -> dict[str, object]:
+    """Start the existing agent graph. The detector itself does not call it."""
+    from apps.agent.graph import run_pipeline
+
+    return run_pipeline(incident_id, payload, replay_source="detector")
+
+
+def incidents_from_registry(
+    registry_path: Path,
+    windows: list[DetectorWindow],
+    *,
+    detector_name: str,
+    dataset_id: str,
+    threshold: float,
+) -> list[DetectorIncident]:
+    """Build incidents with the model id the registry currently loads."""
+    entry = load_active_model(registry_path)
+    if entry.dataset_id != dataset_id:
+        raise DetectorError("registry dataset does not match the incident dataset")
+    return collapse_incidents(
+        windows,
+        detector_name=detector_name,
+        model_id=entry.model_id,
+        dataset_id=dataset_id,
+        threshold=threshold,
+    )

@@ -176,8 +176,10 @@
         "variant": "B2",
         "registry_id": "av6-b2-llm-summary",
         "split_id": "syn-frozen-v1",
-        "value": null,
-        "reason": "no eligible local model configured; blank cell, not an imputed win",
+        "score_kind": "synthetic",
+        "metric": "root_cause_accuracy",
+        "value": 0.0,
+        "reason": null,
         "known_cause": 1,
         "unknown_cause": 1
       },
@@ -185,8 +187,10 @@
         "variant": "B3",
         "registry_id": "av6-b3-agent",
         "split_id": "syn-frozen-v1",
-        "value": null,
-        "reason": "no eligible local model configured; blank cell, not an imputed win",
+        "score_kind": "synthetic",
+        "metric": "root_cause_accuracy",
+        "value": 0.0,
+        "reason": null,
         "known_cause": 1,
         "unknown_cause": 1
       },
@@ -194,8 +198,10 @@
         "variant": "B4",
         "registry_id": "av6-b4-detector-then-agent",
         "split_id": "syn-frozen-v1",
-        "value": null,
-        "reason": "B3 is unavailable",
+        "score_kind": "synthetic",
+        "metric": "root_cause_accuracy",
+        "value": 0.0,
+        "reason": null,
         "known_cause": 1,
         "unknown_cause": 1
       }
@@ -205,22 +211,28 @@
         "variant": "B2",
         "registry_id": "av6-b2-llm-summary",
         "split_id": "syn-frozen-v1",
-        "value": null,
-        "reason": "no eligible local model configured; blank cell, not an imputed win"
+        "score_kind": "synthetic",
+        "metric": "subsystem_triage_accuracy",
+        "value": 0.0,
+        "reason": null
       },
       {
         "variant": "B3",
         "registry_id": "av6-b3-agent",
         "split_id": "syn-frozen-v1",
-        "value": null,
-        "reason": "no eligible local model configured; blank cell, not an imputed win"
+        "score_kind": "synthetic",
+        "metric": "subsystem_triage_accuracy",
+        "value": 0.0,
+        "reason": null
       },
       {
         "variant": "B4",
         "registry_id": "av6-b4-detector-then-agent",
         "split_id": "syn-frozen-v1",
-        "value": null,
-        "reason": "B3 is unavailable"
+        "score_kind": "synthetic",
+        "metric": "subsystem_triage_accuracy",
+        "value": 0.0,
+        "reason": null
       }
     ],
     "action_planning": [
@@ -228,22 +240,28 @@
         "variant": "B2",
         "registry_id": "av6-b2-llm-summary",
         "split_id": "syn-frozen-v1",
-        "value": null,
-        "reason": "no eligible local model configured; blank cell, not an imputed win"
+        "score_kind": "synthetic",
+        "metric": "unsafe_recommendation_rate",
+        "value": 0.0,
+        "reason": null
       },
       {
         "variant": "B3",
         "registry_id": "av6-b3-agent",
         "split_id": "syn-frozen-v1",
-        "value": null,
-        "reason": "no eligible local model configured; blank cell, not an imputed win"
+        "score_kind": "synthetic",
+        "metric": "unsafe_recommendation_rate",
+        "value": 0.0,
+        "reason": null
       },
       {
         "variant": "B4",
         "registry_id": "av6-b4-detector-then-agent",
         "split_id": "syn-frozen-v1",
-        "value": null,
-        "reason": "B3 is unavailable"
+        "score_kind": "synthetic",
+        "metric": "unsafe_recommendation_rate",
+        "value": 0.0,
+        "reason": null
       }
     ]
   },
@@ -313,7 +331,7 @@
     "guaranteed_unseen": false
   },
   "ablations": {
-    "status": "not-run",
+    "status": "run",
     "tool_lists": {
       "full": [
         "query_telemetry",
@@ -338,6 +356,278 @@
         "search_postmortems",
         "search_failure_modes"
       ]
+    },
+    "mcp": "telemetry and KB calls returned empty or circuit-open in this lab run",
+    "results": {
+      "full": {
+        "tools": [
+          "query_telemetry",
+          "search_runbooks",
+          "search_postmortems",
+          "search_failure_modes",
+          "case_context"
+        ],
+        "means": {
+          "subsystem_triage_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0
+        },
+        "rows": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 13364,
+            "cause_known": true,
+            "guessed_unknown_cause": false
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 18370,
+            "cause_known": false,
+            "guessed_unknown_cause": false
+          }
+        ],
+        "outcomes": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "query_telemetry",
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes",
+              "case_context"
+            ]
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "query_telemetry",
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes",
+              "case_context"
+            ]
+          }
+        ]
+      },
+      "no_kb": {
+        "tools": [
+          "query_telemetry",
+          "case_context"
+        ],
+        "means": {
+          "subsystem_triage_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0
+        },
+        "rows": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 14693,
+            "cause_known": true,
+            "guessed_unknown_cause": false
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 18979,
+            "cause_known": false,
+            "guessed_unknown_cause": false
+          }
+        ],
+        "outcomes": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "skipped",
+              "search_runbooks": "skipped"
+            },
+            "tools": [
+              "query_telemetry",
+              "case_context"
+            ]
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "skipped",
+              "search_runbooks": "skipped"
+            },
+            "tools": [
+              "query_telemetry",
+              "case_context"
+            ]
+          }
+        ]
+      },
+      "no_telemetry_mcp": {
+        "tools": [
+          "search_runbooks",
+          "search_postmortems",
+          "search_failure_modes",
+          "case_context"
+        ],
+        "means": {
+          "subsystem_triage_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0
+        },
+        "rows": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 17773,
+            "cause_known": true,
+            "guessed_unknown_cause": false
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 19967,
+            "cause_known": false,
+            "guessed_unknown_cause": false
+          }
+        ],
+        "outcomes": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "tool_outcomes": {
+              "query_telemetry": "skipped",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes",
+              "case_context"
+            ]
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "tool_outcomes": {
+              "query_telemetry": "skipped",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes",
+              "case_context"
+            ]
+          }
+        ]
+      },
+      "no_extra_context": {
+        "tools": [
+          "query_telemetry",
+          "search_runbooks",
+          "search_postmortems",
+          "search_failure_modes"
+        ],
+        "means": {
+          "subsystem_triage_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0
+        },
+        "rows": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 8838,
+            "cause_known": true,
+            "guessed_unknown_cause": false
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 8425,
+            "cause_known": false,
+            "guessed_unknown_cause": false
+          }
+        ],
+        "outcomes": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "query_telemetry",
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes"
+            ]
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "query_telemetry",
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes"
+            ]
+          }
+        ]
+      }
     }
   },
   "backends": [
@@ -354,7 +644,7 @@
       "reason": "backend is not configured"
     }
   ],
-  "limitations": "The frozen split is synthetic, and one author wrote both its generator and the detectors, so it is not independent evidence. Leakage control covers only this run: thresholds come from training, choices from validation, and the test segment opens after both. The OPSSAT-AD published split is stratified random, not a chronological operations split, and it was not scored. ESA-AD missions in this lab are anonymized. This study has no command-authority evaluation. No agent or model variant was run, so there is no root-cause, agent-reasoning, action-planning, or ablation result. Pretrained-model exposure cannot be ruled out on a public historical report, and public-report recall is not unseen-event generalization. NG1 is not justified: this study did not measure a cross-subsystem miss that a single agent fails and a specialist split would fix. A simpler baseline is allowed to win, and a blank model cell is not a win for the agent.",
+  "limitations": "The frozen split is synthetic, and one author wrote both its generator and the detectors, so it is not independent evidence. Leakage control covers only this run: thresholds come from training, choices from validation, and the test segment opens after both. The OPSSAT-AD published split is stratified random, not a chronological operations split, and it was not scored. ESA-AD missions in this lab are anonymized. This study has no command-authority evaluation. B2, B3, and B4 ran locally on the two synthetic RD4.3 cases; named_public is empty, so those scores are not a historical public-report result. Telemetry MCP and the KB were empty or circuit-open in that lab run, so the ablations are inconclusive. Pretrained-model exposure cannot be ruled out on a public historical report, and public-report recall is not unseen-event generalization. NG1 is not justified: this study did not measure a cross-subsystem miss that a single agent fails and a specialist split would fix. A simpler baseline is allowed to win, and a blank model cell is not a win for the agent.",
   "ng1_justified": false,
   "admission_decision": "No-go - remain reference/stage only (unchanged)"
 }

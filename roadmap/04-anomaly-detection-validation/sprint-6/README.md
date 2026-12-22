@@ -1,6 +1,6 @@
 # AV6 - Comparative study
 
-**Status:** In progress. B0 and B1 are scored on the synthetic split. B2 to B4 and the ablations are not run.
+**Status:** Done. B0 through B4 and the ablations ran on the synthetic lab sets. The official OPSSAT-AD test stays closed.
 
 **Goal:** Compare operations baselines, classical detection, a standalone LLM, the current agent, and the hybrid path on shared scenarios.
 
@@ -11,7 +11,7 @@
 
 ## Definition of done
 
-- [ ] Every row on [BOARD.md](BOARD.md) is Done with the evidence its spec requires.
+- [x] Every row on [BOARD.md](BOARD.md) is Done with the evidence its spec requires.
 - [ ] Synthetic CI fixtures under `data/telemetry/` and `evals/fixtures/` are unchanged by historical or live data.
 - [ ] No task is marked Done from this planning document.
 

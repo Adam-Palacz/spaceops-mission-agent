@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In progress |
+| **Status** | Done |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -70,7 +70,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- Not closed: no pipeline or operator command loads the active model from the registry yet.
+- Sanitized note: [evidence/AV4-pipeline-2026-12-22.json](evidence/AV4-pipeline-2026-12-22.json). `python -m evals.detectors.registry scoring/av4/registry.json` prints the active id. Rollback changes the id the incident loader uses.
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

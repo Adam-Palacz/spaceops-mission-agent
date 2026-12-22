@@ -4,6 +4,8 @@ Tracks significant roadmap-level decisions and direction changes.
 
 ## 2026-12-22
 
+- Closed AV4.1 and AV4.2. The registry loads the active model id, and one detector incident started the existing agent in the read-only profile. Closed AV6.1 and AV6.2 on the synthetic split and the two synthetic RD4.3 cases. B2-B4 and the ablations ran on local `qwen2.5-coder:7b`. The static threshold is not beaten. MCP and KB were empty in that lab run, so the ablations are inconclusive. NG1 is not justified. AV2.2 and AV3.2 stay open because the official OPSSAT-AD test stays closed. No-go is unchanged.
+- Closed AV5.1 on the deterministic synthetic scorer. Closed AV5.2 with a local `qwen2.5-coder:7b` score on the two synthetic RD4.3 cases. named_public is empty, so the result is not a historical public-report score. The official OPSSAT-AD test stays closed. No-go is unchanged.
 - Closed AV1.2, AV2.1, and AV3.1. Added a frozen synthetic split and a detector comparison with separate detection and localisation tables. The static threshold is not beaten by any other method on that split. AV5.2 stays Todo and the other phase 04 tasks are In progress. The official OPSSAT-AD file is not-run. No-go is unchanged.
 - Scored the OPSSAT-AD training fold on the AV1.1 `segment_mean` pin, then ran an exploratory feature grid. The 529-segment test partition stays closed. `av2-handcrafted` is exploratory. No-go is unchanged.
 

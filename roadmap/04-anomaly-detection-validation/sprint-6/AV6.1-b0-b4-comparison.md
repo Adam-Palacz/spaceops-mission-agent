@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In progress |
+| **Status** | Done |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -43,9 +43,9 @@ Gaps for this task:
 
 ## Implementation checklist
 
-- [ ] Freeze the scenario list in the registry.
-- [ ] Run the five variants once.
-- [ ] Write the table, including negative results.
+- [x] Freeze the scenario list in the registry.
+- [x] Run the five variants once.
+- [x] Write the table, including negative results.
 
 ## Test requirements
 
@@ -72,7 +72,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- Not closed: B2, B3, and B4 have not been run. Lab report so far: [evidence/AV6-lab-report-2026-12-22.json](evidence/AV6-lab-report-2026-12-22.json).
+- Lab report: [evidence/AV6-lab-report-2026-12-22.json](evidence/AV6-lab-report-2026-12-22.json). Local B2-B4 scores: [evidence/AV6-b2-b4-2026-12-22.json](evidence/AV6-b2-b4-2026-12-22.json). The scores are synthetic. named_public is empty. The official OPSSAT-AD test stays closed. The static threshold is not beaten on the synthetic detector split.
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

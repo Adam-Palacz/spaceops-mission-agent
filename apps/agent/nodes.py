@@ -518,6 +518,9 @@ def investigate(state: AgentState) -> dict:
     end = payload.get("time_range_end") or "2025-02-14T11:00:00Z"
     channels = payload.get("channels")
     mission_id, dataset_ids = _mission_scope(payload)
+    skip_telemetry = bool(payload.get("no_telemetry_mcp"))
+    skip_kb = bool(payload.get("no_kb"))
+    skip_extra = bool(payload.get("no_extra_context"))
     # Tool call + audit (S1.9) + span per tool (S1.10)
     tracer = get_tracer("apps.agent")
     telemetry_args = {
@@ -531,21 +534,27 @@ def investigate(state: AgentState) -> dict:
         telemetry_args["dataset_ids"] = dataset_ids
     with tracer.start_as_current_span("mcp.query_telemetry") as sp:
         sp.set_attribute("incident_id", incident_id)
-        try:
-            telemetry = call_telemetry(
-                start,
-                end,
-                channels if isinstance(channels, list) else None,
-                mission_id=mission_id,
-                dataset_ids=dataset_ids,
-            )
-            telemetry_error: str | None = None
-        except (
-            Exception
-        ) as exc:  # pragma: no cover - exercised via monkeypatch in tests
+        if skip_telemetry:
             telemetry = []
-            telemetry_error = _safe_error_message(exc)
-    if telemetry_error:
+            telemetry_error = None
+        else:
+            try:
+                telemetry = call_telemetry(
+                    start,
+                    end,
+                    channels if isinstance(channels, list) else None,
+                    mission_id=mission_id,
+                    dataset_ids=dataset_ids,
+                )
+                telemetry_error = None
+            except (
+                Exception
+            ) as exc:  # pragma: no cover - exercised via monkeypatch in tests
+                telemetry = []
+                telemetry_error = _safe_error_message(exc)
+    if skip_telemetry:
+        telemetry_outcome = "skipped"
+    elif telemetry_error:
         telemetry_outcome = "failure"
     elif telemetry:
         telemetry_outcome = "success"
@@ -564,15 +573,21 @@ def investigate(state: AgentState) -> dict:
     runbooks_args = {"query": query, "limit": 5}
     with tracer.start_as_current_span("mcp.search_runbooks") as sp:
         sp.set_attribute("incident_id", incident_id)
-        try:
-            runbooks = call_search_runbooks(query, 5)
-            runbooks_error: str | None = None
-        except (
-            Exception
-        ) as exc:  # pragma: no cover - exercised via monkeypatch in tests
+        if skip_kb:
             runbooks = []
-            runbooks_error = _safe_error_message(exc)
-    if runbooks_error:
+            runbooks_error = None
+        else:
+            try:
+                runbooks = call_search_runbooks(query, 5)
+                runbooks_error = None
+            except (
+                Exception
+            ) as exc:  # pragma: no cover - exercised via monkeypatch in tests
+                runbooks = []
+                runbooks_error = _safe_error_message(exc)
+    if skip_kb:
+        runbooks_outcome = "skipped"
+    elif runbooks_error:
         runbooks_outcome = "failure"
     elif runbooks:
         runbooks_outcome = "success"
@@ -591,15 +606,21 @@ def investigate(state: AgentState) -> dict:
     postmortems_args = {"signature": query, "limit": 5}
     with tracer.start_as_current_span("mcp.search_postmortems") as sp:
         sp.set_attribute("incident_id", incident_id)
-        try:
-            postmortems = call_search_postmortems(query, 5)
-            postmortems_error: str | None = None
-        except (
-            Exception
-        ) as exc:  # pragma: no cover - exercised via monkeypatch in tests
+        if skip_kb:
             postmortems = []
-            postmortems_error = _safe_error_message(exc)
-    if postmortems_error:
+            postmortems_error = None
+        else:
+            try:
+                postmortems = call_search_postmortems(query, 5)
+                postmortems_error = None
+            except (
+                Exception
+            ) as exc:  # pragma: no cover - exercised via monkeypatch in tests
+                postmortems = []
+                postmortems_error = _safe_error_message(exc)
+    if skip_kb:
+        postmortems_outcome = "skipped"
+    elif postmortems_error:
         postmortems_outcome = "failure"
     elif postmortems:
         postmortems_outcome = "success"
@@ -648,7 +669,7 @@ def investigate(state: AgentState) -> dict:
                     "snippet_id": f"postmortem_{chunk.get('doc_id', '')}",
                 }
             )
-    if mission_id is not None or dataset_ids is not None:
+    if (mission_id is not None or dataset_ids is not None) and not skip_extra:
         from apps.mission_data.failure_modes import search_failure_modes
         from apps.mission_data.historical_cases import evidence_for_scope
 

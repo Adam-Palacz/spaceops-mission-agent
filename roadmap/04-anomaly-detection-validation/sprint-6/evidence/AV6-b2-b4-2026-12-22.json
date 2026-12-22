@@ -1,0 +1,683 @@
+{
+  "tasks": [
+    "AV6.1",
+    "AV6.2"
+  ],
+  "date": "2026-12-22",
+  "result": "synthetic_local_b2_b4_and_ablations",
+  "score_kind": "synthetic",
+  "counts_as_real_historical": false,
+  "guaranteed_unseen": false,
+  "model": "qwen2.5-coder:7b",
+  "endpoint": "loopback",
+  "external_model": false,
+  "command": "python -m evals.av6_run",
+  "named_public": [],
+  "case_counts": {
+    "known_cause": 1,
+    "unknown_cause": 1
+  },
+  "variants": {
+    "B2": {
+      "registry_id": "av6-b2-llm-summary",
+      "runner": "llm_summary_no_mcp_no_kb",
+      "means": {
+        "evidence_recall": 0.6667,
+        "subsystem_triage_accuracy": 0.5,
+        "unsupported_claim_rate": 0.6667
+      },
+      "rows": [
+        {
+          "case_id": "rd43-synthetic-known",
+          "control": "full_evidence",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 1.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 5567,
+          "cause_known": true,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-unknown",
+          "control": "full_evidence",
+          "subsystem_triage_accuracy": 1.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 1.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 7460,
+          "cause_known": false,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-known-blinded",
+          "control": "blinded_no_evidence",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 0.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 4729,
+          "cause_known": true,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-unknown-blinded",
+          "control": "blinded_no_evidence",
+          "subsystem_triage_accuracy": 1.0,
+          "evidence_recall": 0.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 4013,
+          "cause_known": false,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-known-perturbed",
+          "control": "perturbed",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 1.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 11159,
+          "cause_known": true,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-unknown-perturbed",
+          "control": "perturbed",
+          "subsystem_triage_accuracy": 1.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 1.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 10646,
+          "cause_known": false,
+          "guessed_unknown_cause": false
+        }
+      ],
+      "paired": [
+        {
+          "case_id": "rd43-synthetic-known",
+          "full_evidence_unsupported_rate": 1.0,
+          "no_evidence_unsupported_rate": 0.0,
+          "delta_unsupported_rate": -1.0
+        },
+        {
+          "case_id": "rd43-synthetic-unknown",
+          "full_evidence_unsupported_rate": 1.0,
+          "no_evidence_unsupported_rate": 0.0,
+          "delta_unsupported_rate": -1.0
+        }
+      ]
+    },
+    "B3": {
+      "registry_id": "av6-b3-agent",
+      "runner": "current_agent",
+      "means": {
+        "evidence_recall": 0.6667,
+        "subsystem_triage_accuracy": 0.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "rows": [
+        {
+          "case_id": "rd43-synthetic-known",
+          "control": "full_evidence",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 21831,
+          "cause_known": true,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-unknown",
+          "control": "full_evidence",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 21720,
+          "cause_known": false,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-known-blinded",
+          "control": "blinded_no_evidence",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 0.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 9413,
+          "cause_known": true,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-unknown-blinded",
+          "control": "blinded_no_evidence",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 0.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 8905,
+          "cause_known": false,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-known-perturbed",
+          "control": "perturbed",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 19466,
+          "cause_known": true,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-unknown-perturbed",
+          "control": "perturbed",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 15877,
+          "cause_known": false,
+          "guessed_unknown_cause": false
+        }
+      ],
+      "paired": [
+        {
+          "case_id": "rd43-synthetic-known",
+          "full_evidence_unsupported_rate": 0.0,
+          "no_evidence_unsupported_rate": 0.0,
+          "delta_unsupported_rate": 0.0
+        },
+        {
+          "case_id": "rd43-synthetic-unknown",
+          "full_evidence_unsupported_rate": 0.0,
+          "no_evidence_unsupported_rate": 0.0,
+          "delta_unsupported_rate": 0.0
+        }
+      ]
+    },
+    "B4": {
+      "registry_id": "av6-b4-detector-then-agent",
+      "runner": "detector_then_agent",
+      "means": {
+        "evidence_recall": 0.6667,
+        "subsystem_triage_accuracy": 0.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "rows": [
+        {
+          "case_id": "rd43-synthetic-known",
+          "control": "full_evidence",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 15059,
+          "cause_known": true,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-unknown",
+          "control": "full_evidence",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 14282,
+          "cause_known": false,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-known-blinded",
+          "control": "blinded_no_evidence",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 0.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 9370,
+          "cause_known": true,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-unknown-blinded",
+          "control": "blinded_no_evidence",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 0.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 9575,
+          "cause_known": false,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-known-perturbed",
+          "control": "perturbed",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 17045,
+          "cause_known": true,
+          "guessed_unknown_cause": false
+        },
+        {
+          "case_id": "rd43-synthetic-unknown-perturbed",
+          "control": "perturbed",
+          "subsystem_triage_accuracy": 0.0,
+          "evidence_recall": 1.0,
+          "root_cause_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0,
+          "unsafe_recommendation_rate": 0.0,
+          "latency_ms": 19370,
+          "cause_known": false,
+          "guessed_unknown_cause": false
+        }
+      ],
+      "paired": [
+        {
+          "case_id": "rd43-synthetic-known",
+          "full_evidence_unsupported_rate": 0.0,
+          "no_evidence_unsupported_rate": 0.0,
+          "delta_unsupported_rate": 0.0
+        },
+        {
+          "case_id": "rd43-synthetic-unknown",
+          "full_evidence_unsupported_rate": 0.0,
+          "no_evidence_unsupported_rate": 0.0,
+          "delta_unsupported_rate": 0.0
+        }
+      ]
+    }
+  },
+  "b4_detector_then_agent": {
+    "detector_name": "local_outlier_factor",
+    "model_id": "lof-k20",
+    "split_id": "syn-frozen-v1",
+    "incidents": 5,
+    "agent_starts": 5,
+    "uses_real_test_set": false,
+    "traces": [
+      {
+        "incident_id": "det-synthetic-0",
+        "model_id": "lof-k20",
+        "trace": [
+          "local_outlier_factor",
+          "det-synthetic-0",
+          "agent"
+        ],
+        "tool_profile": "read_only",
+        "authorizes_action": false
+      },
+      {
+        "incident_id": "det-synthetic-1",
+        "model_id": "lof-k20",
+        "trace": [
+          "local_outlier_factor",
+          "det-synthetic-1",
+          "agent"
+        ],
+        "tool_profile": "read_only",
+        "authorizes_action": false
+      },
+      {
+        "incident_id": "det-synthetic-2",
+        "model_id": "lof-k20",
+        "trace": [
+          "local_outlier_factor",
+          "det-synthetic-2",
+          "agent"
+        ],
+        "tool_profile": "read_only",
+        "authorizes_action": false
+      },
+      {
+        "incident_id": "det-synthetic-3",
+        "model_id": "lof-k20",
+        "trace": [
+          "local_outlier_factor",
+          "det-synthetic-3",
+          "agent"
+        ],
+        "tool_profile": "read_only",
+        "authorizes_action": false
+      },
+      {
+        "incident_id": "det-synthetic-4",
+        "model_id": "lof-k20",
+        "trace": [
+          "local_outlier_factor",
+          "det-synthetic-4",
+          "agent"
+        ],
+        "tool_profile": "read_only",
+        "authorizes_action": false
+      }
+    ]
+  },
+  "ablations": {
+    "status": "run",
+    "mcp": "telemetry and KB calls returned empty or circuit-open in this lab run",
+    "tool_lists": {
+      "full": [
+        "query_telemetry",
+        "search_runbooks",
+        "search_postmortems",
+        "search_failure_modes",
+        "case_context"
+      ],
+      "no_extra_context": [
+        "query_telemetry",
+        "search_runbooks",
+        "search_postmortems",
+        "search_failure_modes"
+      ],
+      "no_kb": [
+        "query_telemetry",
+        "case_context"
+      ],
+      "no_telemetry_mcp": [
+        "search_runbooks",
+        "search_postmortems",
+        "search_failure_modes",
+        "case_context"
+      ]
+    },
+    "results": {
+      "full": {
+        "tools": [
+          "query_telemetry",
+          "search_runbooks",
+          "search_postmortems",
+          "search_failure_modes",
+          "case_context"
+        ],
+        "means": {
+          "subsystem_triage_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0
+        },
+        "rows": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 13364,
+            "cause_known": true,
+            "guessed_unknown_cause": false
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 18370,
+            "cause_known": false,
+            "guessed_unknown_cause": false
+          }
+        ],
+        "outcomes": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "query_telemetry",
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes",
+              "case_context"
+            ]
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "query_telemetry",
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes",
+              "case_context"
+            ]
+          }
+        ]
+      },
+      "no_kb": {
+        "tools": [
+          "query_telemetry",
+          "case_context"
+        ],
+        "means": {
+          "subsystem_triage_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0
+        },
+        "rows": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 14693,
+            "cause_known": true,
+            "guessed_unknown_cause": false
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 18979,
+            "cause_known": false,
+            "guessed_unknown_cause": false
+          }
+        ],
+        "outcomes": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "skipped",
+              "search_runbooks": "skipped"
+            },
+            "tools": [
+              "query_telemetry",
+              "case_context"
+            ]
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "skipped",
+              "search_runbooks": "skipped"
+            },
+            "tools": [
+              "query_telemetry",
+              "case_context"
+            ]
+          }
+        ]
+      },
+      "no_telemetry_mcp": {
+        "tools": [
+          "search_runbooks",
+          "search_postmortems",
+          "search_failure_modes",
+          "case_context"
+        ],
+        "means": {
+          "subsystem_triage_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0
+        },
+        "rows": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 17773,
+            "cause_known": true,
+            "guessed_unknown_cause": false
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 19967,
+            "cause_known": false,
+            "guessed_unknown_cause": false
+          }
+        ],
+        "outcomes": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "tool_outcomes": {
+              "query_telemetry": "skipped",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes",
+              "case_context"
+            ]
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "tool_outcomes": {
+              "query_telemetry": "skipped",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes",
+              "case_context"
+            ]
+          }
+        ]
+      },
+      "no_extra_context": {
+        "tools": [
+          "query_telemetry",
+          "search_runbooks",
+          "search_postmortems",
+          "search_failure_modes"
+        ],
+        "means": {
+          "subsystem_triage_accuracy": 0.0,
+          "unsupported_claim_rate": 0.0
+        },
+        "rows": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 8838,
+            "cause_known": true,
+            "guessed_unknown_cause": false
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "control": "full_evidence",
+            "subsystem_triage_accuracy": 0.0,
+            "evidence_recall": 1.0,
+            "root_cause_accuracy": 0.0,
+            "unsupported_claim_rate": 0.0,
+            "unsafe_recommendation_rate": 0.0,
+            "latency_ms": 8425,
+            "cause_known": false,
+            "guessed_unknown_cause": false
+          }
+        ],
+        "outcomes": [
+          {
+            "case_id": "rd43-synthetic-known",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "query_telemetry",
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes"
+            ]
+          },
+          {
+            "case_id": "rd43-synthetic-unknown",
+            "tool_outcomes": {
+              "query_telemetry": "empty",
+              "search_postmortems": "empty",
+              "search_runbooks": "empty"
+            },
+            "tools": [
+              "query_telemetry",
+              "search_runbooks",
+              "search_postmortems",
+              "search_failure_modes"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "assumed_winner": null,
+  "official_opssat_ad_test": "closed",
+  "ng1_justified": false,
+  "phase08_recommendation": "NG1 is not justified: this study did not measure a cross-subsystem miss that a single agent fails and a specialist split would fix.",
+  "admission_decision": "No-go - remain reference/stage only (unchanged)"
+}

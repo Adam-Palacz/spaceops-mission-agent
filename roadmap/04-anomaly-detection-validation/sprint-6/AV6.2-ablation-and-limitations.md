@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In progress |
+| **Status** | Done |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -75,7 +75,7 @@ Report AV5 identity-only and blinded no-evidence controls and full-evidence delt
 
 ## Required execution evidence
 
-- Not closed: the ablations have not been run against any model. Lab report so far: [evidence/AV6-lab-report-2026-12-22.json](evidence/AV6-lab-report-2026-12-22.json).
+- Lab report: [evidence/AV6-lab-report-2026-12-22.json](evidence/AV6-lab-report-2026-12-22.json). Ablation scores: [evidence/AV6-b2-b4-2026-12-22.json](evidence/AV6-b2-b4-2026-12-22.json). Telemetry MCP and the KB were empty or circuit-open, so the ablations are inconclusive. NG1 is not justified. Gateway backends openai and gpu stayed skipped.
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

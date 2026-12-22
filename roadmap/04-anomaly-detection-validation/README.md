@@ -1,6 +1,6 @@
 # Phase 04: Anomaly Detection and Scientific Validation
 
-**Status:** In progress. AV1.1, AV1.2, AV2.1, and AV3.1 are Done. AV5.2 is Todo. The other tasks are In progress. The exit gate is not met.
+**Status:** In progress. AV1.1, AV1.2, AV2.1, AV3.1, AV4.1, AV4.2, AV5.1, AV5.2, AV6.1, and AV6.2 are Done. AV2.2 and AV3.2 stay In progress because the official test is not scored. The exit gate is not met.
 **Priority:** P1. Starts after RD1, and uses RD2 or RD3 data only under that phase's isolation rules.
 **Strategy:** [04-anomaly-detection-validation.md](../04-anomaly-detection-validation.md)
 **Master roadmap:** [MASTER.md](../MASTER.md)

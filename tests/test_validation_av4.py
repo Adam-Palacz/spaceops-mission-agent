@@ -7,14 +7,21 @@ from pathlib import Path
 from apps.agent.graph import pipeline_tool_profile
 from apps.mission_data.isolation import READONLY_TOOL_PROFILE
 
+from evals.av4_run import REGISTRY_PATH, run_av4
 from evals.detectors.base import ScoredWindow
 from evals.detectors.incidents import (
     TimedSample,
     collapse_incidents,
+    incidents_from_registry,
+    pipeline_starter,
     sliding_windows,
     start_readonly_agent,
 )
-from evals.detectors.registry import DetectorModelRegistry, ModelEntry
+from evals.detectors.registry import (
+    DetectorModelRegistry,
+    ModelEntry,
+    load_active_model,
+)
 
 
 def _scores(samples: list[TimedSample], values: list[float | None]) -> list:
@@ -121,8 +128,78 @@ def test_rollback_changes_the_loaded_id_and_drift_keeps_weights(
     registry.save(tmp_path / "detectors.json")
     registry = DetectorModelRegistry.load(tmp_path / "detectors.json")
     assert registry.active_id == "v1"
+    loaded = load_active_model(tmp_path / "detectors.json")
+    assert loaded.model_id == "v1"
     result = registry.drift([9.0, 9.0], training_mean=0.0, training_std=1.0)
     assert result["drift"] is True
     assert result["weights_changed"] is False
     assert result["retrained"] is False
     assert registry.entries["v2"].weights == (2.0,)
+
+
+def test_pipeline_loads_the_registry_id_after_rollback(tmp_path: Path) -> None:
+    registry = DetectorModelRegistry.load(REGISTRY_PATH)
+    assert load_active_model(REGISTRY_PATH).model_id == "v2"
+    registry.rollback()
+    path = tmp_path / "detectors.json"
+    registry.save(path)
+    assert load_active_model(path).model_id == "v1"
+    samples = [TimedSample(0, "t0", 3.0), TimedSample(1, "t1", 3.0)]
+    windows = sliding_windows(
+        samples,
+        scores=_scores(samples, [3.0, 3.0]),
+        width=2,
+        step=1,
+        channel="battery",
+    )
+    incidents = incidents_from_registry(
+        path,
+        windows,
+        detector_name="static_threshold",
+        dataset_id="synthetic-stand-in",
+        threshold=1.0,
+    )
+    assert incidents[0].model_id == "v1"
+
+
+def test_stub_run_starts_the_agent_from_the_loaded_incident() -> None:
+    def starter(incident_id: str, payload: dict[str, object]) -> dict[str, object]:
+        assert payload["tool_profile"] == READONLY_TOOL_PROFILE
+        assert payload["model_id"] == "v2"
+        return {"run_id": f"stub-{incident_id}"}
+
+    report = run_av4(live=False, starter=starter)
+    assert report["trace"][0] == "static_threshold"
+    assert report["trace"][-1] == "agent"
+    assert report["loaded_model_id"] == "v2"
+    assert report["incident_model_id"] == "v2"
+    assert report["rollback_id"] == "v1"
+    assert report["tool_profile"] == READONLY_TOOL_PROFILE
+    assert report["authorizes_action"] is False
+    assert report["external_model"] is False
+    assert report["official_opssat_ad_test"] == "closed"
+
+
+def test_pipeline_starter_uses_the_existing_graph(monkeypatch) -> None:
+    from apps.agent import nodes
+
+    def _gateway(**_kwargs) -> dict:
+        return {
+            "content": "Power medium",
+            "usage": {"total_tokens": 1},
+            "latency_ms": 1,
+            "model_id": "stub",
+            "provider": "local",
+        }
+
+    monkeypatch.setattr(nodes, "gateway_generate", _gateway)
+    result = pipeline_starter(
+        "det-battery-0",
+        {
+            "tool_profile": READONLY_TOOL_PROFILE,
+            "model_id": "v2",
+            "channel": "battery",
+        },
+    )
+    assert result.get("run_id")
+    assert result.get("tool_profile") == READONLY_TOOL_PROFILE

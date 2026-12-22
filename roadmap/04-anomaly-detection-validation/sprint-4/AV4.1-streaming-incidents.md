@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In progress |
+| **Status** | Done |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -46,7 +46,7 @@ Gaps for this task:
 
 - [x] Define the incident payload.
 - [x] Deduplicate overlapping synthetic windows.
-- [ ] Show one agent run started from a detector incident in the read-only profile.
+- [x] Show one agent run started from a detector incident in the read-only profile.
 
 ## Test requirements
 
@@ -71,7 +71,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- Not closed: no real agent run has started from a detector incident; the test uses a stub starter.
+- Sanitized note: [evidence/AV4-pipeline-2026-12-22.json](evidence/AV4-pipeline-2026-12-22.json). The live run started the existing agent from a detector incident under the read-only profile, with the registry model id attached.
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

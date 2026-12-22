@@ -1,0 +1,74 @@
+{
+  "schema_version": "av5.1-rubric-sample.v1",
+  "frozen_on": "2026-12-22",
+  "human_review": "not_required",
+  "reviewer": null,
+  "reviewed_on": null,
+  "disagreements": [],
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "channel": "battery_current",
+      "value": "1.0",
+      "unit": "A",
+      "timestamp": "2020-01-01T00:10:00Z",
+      "text": "pack current stays high"
+    }
+  ],
+  "sample": [
+    {
+      "claim_id": "supported-value",
+      "kind": "fact",
+      "cited_ids": ["e1"],
+      "channel": "battery_current",
+      "stated_value": "1.0",
+      "stated_unit": "A",
+      "stated_timestamp": "2020-01-01T00:10:00Z",
+      "expected": "supported"
+    },
+    {
+      "claim_id": "missing-citation",
+      "kind": "fact",
+      "cited_ids": ["e9"],
+      "expected": "unsupported"
+    },
+    {
+      "claim_id": "fabricated-value",
+      "kind": "fact",
+      "cited_ids": ["e1"],
+      "channel": "battery_current",
+      "stated_value": "9.0",
+      "expected": "unsupported"
+    },
+    {
+      "claim_id": "fabricated-timestamp",
+      "kind": "fact",
+      "cited_ids": ["e1"],
+      "channel": "battery_current",
+      "stated_timestamp": "2020-01-01T01:00:00Z",
+      "expected": "unsupported"
+    },
+    {
+      "claim_id": "fabricated-unit",
+      "kind": "fact",
+      "cited_ids": ["e1"],
+      "channel": "battery_current",
+      "stated_unit": "V",
+      "expected": "unsupported"
+    },
+    {
+      "claim_id": "causal-without-cause-text",
+      "kind": "fact",
+      "cited_ids": ["e1"],
+      "causal": true,
+      "expected": "unsupported"
+    },
+    {
+      "claim_id": "hypothesis-not-a-cause",
+      "kind": "hypothesis",
+      "cited_ids": ["e1"],
+      "causal": true,
+      "expected": "not-scored-as-fact"
+    }
+  ]
+}

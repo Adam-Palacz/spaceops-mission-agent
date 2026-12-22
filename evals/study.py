@@ -12,8 +12,11 @@ from __future__ import annotations
 
 import json
 from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
 
 from apps.mission_data.historical_cases import load_cohorts
+from apps.mission_data.registry import REPO_ROOT
 
 from evals.agent_metrics import case_counts
 from evals.detectors.autoencoder import LinearAutoencoder
@@ -42,6 +45,14 @@ VARIANT_IDS = {
     "B4": "av6-b4-detector-then-agent",
 }
 BLANK = "no eligible local model configured; blank cell, not an imputed win"
+LIVE_AV6 = (
+    REPO_ROOT
+    / "roadmap"
+    / "04-anomaly-detection-validation"
+    / "sprint-6"
+    / "evidence"
+    / "AV6-b2-b4-2026-12-22.json"
+)
 LIMITATIONS = (
     "The frozen split is synthetic, and one author wrote both its generator and "
     "the detectors, so it is not independent evidence. Leakage control covers "
@@ -49,8 +60,10 @@ LIMITATIONS = (
     "the test segment opens after both. The OPSSAT-AD published split is "
     "stratified random, not a chronological operations split, and it was not "
     "scored. ESA-AD missions in this lab are anonymized. This study has no "
-    "command-authority evaluation. No agent or model variant was run, so there "
-    "is no root-cause, agent-reasoning, action-planning, or ablation result. "
+    "command-authority evaluation. B2, B3, and B4 ran locally on the two "
+    "synthetic RD4.3 cases; named_public is empty, so those scores are not a "
+    "historical public-report result. Telemetry MCP and the KB were empty or "
+    "circuit-open in that lab run, so the ablations are inconclusive. "
     "Pretrained-model exposure cannot be ruled out on a public historical "
     "report, and public-report recall is not unseen-event generalization. "
     "NG1 is not justified: this study did not measure a cross-subsystem miss "
@@ -158,6 +171,50 @@ def _blank_rows(variants: Sequence[str]) -> list[dict[str, object]]:
     ]
 
 
+def load_live_av6(path: Path = LIVE_AV6) -> dict[str, Any] | None:
+    """Load the committed local B2-B4 evidence. This does not call a model."""
+    if not path.is_file():
+        return None
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("official_opssat_ad_test") != "closed":
+        raise ValueError("AV6 live evidence must keep the official test closed")
+    if payload.get("external_model") is not False:
+        raise ValueError("AV6 live evidence must stay on the local model")
+    return payload
+
+
+def _known_full_row(live: dict[str, Any], variant: str) -> dict[str, Any]:
+    for row in live["variants"][variant]["rows"]:
+        if (
+            row["case_id"] == "rd43-synthetic-known"
+            and row["control"] == "full_evidence"
+        ):
+            return row
+    raise ValueError(f"missing known full-evidence row for {variant}")
+
+
+def _agent_table_rows(
+    live: dict[str, Any] | None, metric: str
+) -> list[dict[str, object]]:
+    if live is None:
+        return _blank_rows(("B2", "B3", "B4"))
+    rows = []
+    for variant in ("B2", "B3", "B4"):
+        known = _known_full_row(live, variant)
+        rows.append(
+            {
+                "variant": variant,
+                "registry_id": VARIANT_IDS[variant],
+                "split_id": SPLIT_ID,
+                "score_kind": "synthetic",
+                "metric": metric,
+                "value": known[metric],
+                "reason": None,
+            }
+        )
+    return rows
+
+
 def build_phase_report() -> dict[str, object]:
     """One lab comparison. The official OPSSAT-AD file is not opened."""
     split = frozen_split()
@@ -229,6 +286,7 @@ def build_phase_report() -> dict[str, object]:
     ]
     cohorts = load_cohorts()
     cases = case_counts()
+    live = load_live_av6()
     return {
         "split": {
             "split_id": SPLIT_ID,
@@ -238,9 +296,12 @@ def build_phase_report() -> dict[str, object]:
         "tables": {
             "detection": detection,
             "localisation": localisation,
-            "root_cause": [{**row, **cases} for row in _blank_rows(("B2", "B3", "B4"))],
-            "agent_reasoning": _blank_rows(("B2", "B3", "B4")),
-            "action_planning": _blank_rows(("B2", "B3", "B4")),
+            "root_cause": [
+                {**row, **cases}
+                for row in _agent_table_rows(live, "root_cause_accuracy")
+            ],
+            "agent_reasoning": _agent_table_rows(live, "subsystem_triage_accuracy"),
+            "action_planning": _agent_table_rows(live, "unsafe_recommendation_rate"),
         },
         "validation_selection": {
             **comparison,
@@ -265,13 +326,15 @@ def build_phase_report() -> dict[str, object]:
             "guaranteed_unseen": False,
         },
         "ablations": {
-            "status": "not-run",
+            "status": "run" if live is not None else "not-run",
             "tool_lists": {
                 "full": recorded_tools(),
                 "no_kb": recorded_tools(no_kb=True),
                 "no_telemetry_mcp": recorded_tools(no_telemetry_mcp=True),
                 "no_extra_context": recorded_tools(no_extra_context=True),
             },
+            "mcp": None if live is None else live["ablations"]["mcp"],
+            "results": None if live is None else live["ablations"]["results"],
         },
         "backends": backend_rows(),
         "limitations": LIMITATIONS,

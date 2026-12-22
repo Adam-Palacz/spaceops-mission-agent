@@ -89,3 +89,26 @@ class DetectorModelRegistry:
             "weights_changed": before != after,
             "retrained": False,
         }
+
+
+def load_active_model(path: Path) -> ModelEntry:
+    """Load the registry file and return the active entry. No retraining."""
+    registry = DetectorModelRegistry.load(path)
+    if registry.active_id is None:
+        raise DetectorError("the registry has no active model")
+    return registry.entries[registry.active_id]
+
+
+def main() -> None:
+    """Print the active model id from a local registry file."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Load the active detector model id")
+    parser.add_argument("registry")
+    args = parser.parse_args()
+    entry = load_active_model(Path(args.registry))
+    print(entry.model_id)
+
+
+if __name__ == "__main__":
+    main()

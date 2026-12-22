@@ -38,7 +38,7 @@ def test_committed_report_is_reproduced_by_the_code() -> None:
     )
 
 
-def test_five_tables_cover_every_method_and_blank_cells_stay_blank() -> None:
+def test_five_tables_cover_every_method_and_agent_rows_are_synthetic() -> None:
     report = build_phase_report()
     tables = report["tables"]
     assert set(tables) == {
@@ -52,7 +52,8 @@ def test_five_tables_cover_every_method_and_blank_cells_stay_blank() -> None:
     assert {row["method"] for row in tables["localisation"]} == METHODS
     for name in ("root_cause", "agent_reasoning", "action_planning"):
         assert {row["variant"] for row in tables[name]} == {"B2", "B3", "B4"}
-        assert all(row["value"] is None and row["reason"] for row in tables[name])
+        assert all(row["score_kind"] == "synthetic" for row in tables[name])
+        assert all(row["value"] is not None for row in tables[name])
     assert set(VARIANT_IDS) == {"B0", "B1", "B2", "B3", "B4"}
     assert report["assumed_winner"] is None
     assert report["official_opssat_ad"]["status"] == "not-run"
@@ -61,8 +62,22 @@ def test_five_tables_cover_every_method_and_blank_cells_stay_blank() -> None:
         == "official test partition stays closed in this lab row"
     )
     assert report["split"]["uses_real_test_set"] is False
-    assert report["ablations"]["status"] == "not-run"
+    assert report["ablations"]["status"] == "run"
     assert report["cohorts"]["guaranteed_unseen"] is False
+    live = json.loads(
+        (
+            ROOT
+            / "roadmap"
+            / "04-anomaly-detection-validation"
+            / "sprint-6"
+            / "evidence"
+            / "AV6-b2-b4-2026-12-22.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert live["external_model"] is False
+    assert live["official_opssat_ad_test"] == "closed"
+    assert live["named_public"] == []
+    assert "synthetic contactor" not in json.dumps(live)
 
 
 def test_scores_come_from_the_test_segment_and_selection_from_validation() -> None:

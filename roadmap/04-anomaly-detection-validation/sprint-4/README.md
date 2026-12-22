@@ -1,6 +1,6 @@
 # AV4 - Detection pipeline
 
-**Status:** In progress. Windows, incidents, rollback, and drift run in tests. No real agent run is wired.
+**Status:** Done. The registry loads the active model. A detector incident started the existing agent in the read-only profile.
 
 **Goal:** Turn a selected detector into incidents the existing agent can investigate, with rollback and drift checks.
 
@@ -11,7 +11,7 @@
 
 ## Definition of done
 
-- [ ] Every row on [BOARD.md](BOARD.md) is Done with the evidence its spec requires.
+- [x] Every row on [BOARD.md](BOARD.md) is Done with the evidence its spec requires.
 - [ ] Synthetic CI fixtures under `data/telemetry/` and `evals/fixtures/` are unchanged by historical or live data.
 - [ ] No task is marked Done from this planning document.
 
