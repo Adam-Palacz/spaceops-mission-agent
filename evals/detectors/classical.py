@@ -1,8 +1,8 @@
 """Bounded Isolation Forest and Local Outlier Factor (AV2.2).
 
 Both models use the AV2.1 interface. Hyperparameters are chosen by F1 on a
-labelled validation fold. The official OPSSAT-AD row names the handcrafted
-``dataset.csv`` columns and stays not-run. This module does not import
+labelled validation fold. The official OPSSAT-AD row names the AV1.1 registry
+feature ``segment_mean`` and stays not-run until the test stage. This module does not import
 scikit-learn and does not log sample values.
 """
 
@@ -30,7 +30,7 @@ from evals.official_metrics import confusion_counts, metrics_from_counts
 
 FEATURE_CHOICE = {
     "synthetic_stand_in": "scalar value",
-    "opssat_ad": "handcrafted columns in dataset.csv",
+    "opssat_ad": "segment_mean over the raw value column (AV1.1 registry pin)",
 }
 CLASSICAL_METHODS = ("isolation_forest", "local_outlier_factor")
 

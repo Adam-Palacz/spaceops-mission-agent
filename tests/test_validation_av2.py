@@ -100,4 +100,4 @@ def test_official_row_is_not_run(tmp_path: Path) -> None:
     present = official_opssat_row(tmp_path / "dataset.csv")
     assert absent["status"] == "not-run"
     assert present["status"] == "not-run"
-    assert present["features"] == "handcrafted columns in dataset.csv"
+    assert present["features"] == "segment_mean over the raw value column (AV1.1 registry pin)"

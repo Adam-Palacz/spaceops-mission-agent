@@ -292,7 +292,7 @@
   "assumed_winner": null,
   "official_opssat_ad": {
     "dataset_id": "opssat-ad",
-    "features": "handcrafted columns in dataset.csv",
+    "features": "segment_mean over the raw value column (AV1.1 registry pin)",
     "status": "not-run",
     "reason": "dataset.csv absent"
   },
