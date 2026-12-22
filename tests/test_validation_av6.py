@@ -56,6 +56,10 @@ def test_five_tables_cover_every_method_and_blank_cells_stay_blank() -> None:
     assert set(VARIANT_IDS) == {"B0", "B1", "B2", "B3", "B4"}
     assert report["assumed_winner"] is None
     assert report["official_opssat_ad"]["status"] == "not-run"
+    assert (
+        report["official_opssat_ad"]["reason"]
+        == "official test partition stays closed in this lab row"
+    )
     assert report["split"]["uses_real_test_set"] is False
     assert report["ablations"]["status"] == "not-run"
     assert report["cohorts"]["guaranteed_unseen"] is False

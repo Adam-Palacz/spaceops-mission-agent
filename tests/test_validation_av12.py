@@ -76,6 +76,14 @@ def test_detector_result_without_a_metric_name_is_rejected(tmp_path: Path) -> No
             results_path=results,
         )
     assert not results.exists()
+    with pytest.raises(MetricError, match="official registry revision"):
+        record_baseline_score(
+            experiment_id="opssat-ad-published-train-flag",
+            code_revision="av2-handcrafted",
+            metric_name="f1",
+            value=2 / 3,
+            results_path=results,
+        )
     recorded = record_baseline_score(
         experiment_id="opssat-ad-published-train-flag",
         code_revision="av1.1-opssat-ad",

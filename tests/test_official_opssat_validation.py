@@ -82,6 +82,11 @@ def test_registry_pins_each_revision_to_its_feature_set() -> None:
     assert [f.name for f in by_revision[HANDCRAFTED_REVISION].feature_set] == list(
         CANDIDATE_FEATURES
     )
+    assert by_revision[CODE_REVISION].role == "official"
+    assert by_revision[CODE_REVISION].split_name == "published_train_flag"
+    assert by_revision[HANDCRAFTED_REVISION].role == "exploratory"
+    assert by_revision[HANDCRAFTED_REVISION].split_name == "exploratory"
+    assert by_revision[HANDCRAFTED_REVISION].seed == 20261222
     assert all(item.split_basis == "stratified_random" for item in items)
 
 
@@ -153,6 +158,9 @@ def test_grid_covers_every_feature_and_detector_and_keeps_test_closed(
     selected = report["selected"]
     assert isinstance(selected, dict)
     assert selected["feature"] in GRID_FEATURES
+    assert report["grid_role"] == "exploratory"
+    assert report["selected_role"] == "exploratory"
+    assert report["official_code_revision"] == CODE_REVISION
     assert report["test_opened"] is False
     assert report["samples_logged"] is False
 

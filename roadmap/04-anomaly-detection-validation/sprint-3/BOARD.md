@@ -7,4 +7,4 @@
 
 **Status key:** Todo | In progress | Done | Blocked
 
-AV3.1 is Done. AV3.2 is In progress: only the synthetic split is scored.
+AV3.1 is Done. AV3.2 is In progress: the OPSSAT-AD validation fold is scored and the official test partition stays closed.

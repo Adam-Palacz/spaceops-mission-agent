@@ -137,11 +137,23 @@ class LocalOutlierFactor(Detector):
         self._train: list[float] = []
         self._kdist: list[float] = []
         self._lrd: list[float] = []
+        self._fit_samples: tuple[float | None, ...] = ()
+        self._train_index: list[int | None] = []
 
     def fit(self, samples: Sequence[float | None]) -> None:
-        values = finite_values(samples)
+        finite_samples = tuple(as_finite(sample) for sample in samples)
+        values = [number for number in finite_samples if number is not None]
         if len(values) <= self.k:
             raise DetectorError("local outlier factor needs more points than k")
+        self._fit_samples = finite_samples
+        self._train_index = []
+        train_index = 0
+        for number in finite_samples:
+            if number is None:
+                self._train_index.append(None)
+            else:
+                self._train_index.append(train_index)
+                train_index += 1
         self._train = values
         neighbors = [
             self._neighbors(value, skip=index) for index, value in enumerate(values)
@@ -164,13 +176,22 @@ class LocalOutlierFactor(Detector):
     def score(self, samples: Sequence[float | None]) -> list[ScoredWindow]:
         if not self._train:
             raise DetectorError("local outlier factor scores after a training fit")
+        # Calibration rescores the fitted sequence. Skip the compacted training
+        # index so a point is not its own neighbor. A later sequence keeps skip
+        # unset, including when a new value equals a training value.
+        scoring_fit = (
+            tuple(as_finite(sample) for sample in samples) == self._fit_samples
+        )
         windows: list[ScoredWindow] = []
         for index, sample in enumerate(samples):
             number = as_finite(sample)
             if number is None:
                 windows.append(ScoredWindow(index, index, None, self.name))
                 continue
-            neighbors = self._neighbors(number, skip=None)
+            skip = None
+            if scoring_fit and index < len(self._train_index):
+                skip = self._train_index[index]
+            neighbors = self._neighbors(number, skip=skip)
             own = self._density(neighbors)
             ratio = sum(self._lrd[i] for _dist, i in neighbors) / len(neighbors) / own
             windows.append(ScoredWindow(index, index, ratio, self.name))
@@ -214,14 +235,15 @@ def choose_on_validation(
     return forest, lof
 
 
-def official_opssat_row(dataset_csv: Path | None) -> dict[str, str]:
-    """Name the feature source. Absence is not-run, not a synthetic official score."""
-    absent = dataset_csv is None or not dataset_csv.is_file()
+def official_opssat_row(_dataset_csv: Path | None = None) -> dict[str, str]:
+    """Name the pinned feature. The official test partition stays closed.
+
+    File presence is local and gitignored, so the committed lab row does not
+    depend on whether ``dataset.csv`` is on disk.
+    """
     return {
         "dataset_id": OPSSAT_AD_DATASET_ID,
         "features": FEATURE_CHOICE["opssat_ad"],
         "status": "not-run",
-        "reason": "dataset.csv absent"
-        if absent
-        else "official test partition stays closed in this lab row",
+        "reason": "official test partition stays closed in this lab row",
     }

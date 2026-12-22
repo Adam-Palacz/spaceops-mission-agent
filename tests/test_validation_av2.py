@@ -73,10 +73,42 @@ def test_first_scored_sample_uses_training_state() -> None:
         assert detector.score([50.0])[0].score > 1.0
 
 
+def _lof_ratio(detector: LocalOutlierFactor, value: float, skip: int | None) -> float:
+    neighbors = detector._neighbors(value, skip=skip)
+    own = detector._density(neighbors)
+    return sum(detector._lrd[i] for _dist, i in neighbors) / len(neighbors) / own
+
+
 def test_lof_does_not_count_a_point_as_its_own_neighbor() -> None:
     detector = LocalOutlierFactor(k=2)
     detector.fit([0.0, 1.0, 2.0])
     assert [index for _dist, index in detector._neighbors(0.0, skip=0)] == [1, 2]
+
+
+def test_lof_rescoring_the_fit_sequence_skips_the_fitted_point() -> None:
+    values = [0.0, 0.1, 0.2, 10.0]
+    detector = LocalOutlierFactor(k=2)
+    detector.fit(values)
+    scored = detector.score(values)
+    for index, value in enumerate(values):
+        assert scored[index].score == pytest.approx(_lof_ratio(detector, value, index))
+    novel = [0.05, 0.15, 0.25, 11.0]
+    scored_novel = detector.score(novel)
+    for index, value in enumerate(novel):
+        assert scored_novel[index].score == pytest.approx(
+            _lof_ratio(detector, value, None)
+        )
+
+
+def test_lof_fit_sequence_skip_uses_the_compacted_training_index() -> None:
+    train = [0.0, None, 1.0, 2.0]
+    detector = LocalOutlierFactor(k=2)
+    detector.fit(train)
+    scored = detector.score(train)
+    assert scored[1].score is None
+    assert scored[0].score == pytest.approx(_lof_ratio(detector, 0.0, 0))
+    assert scored[2].score == pytest.approx(_lof_ratio(detector, 1.0, 1))
+    assert scored[3].score == pytest.approx(_lof_ratio(detector, 2.0, 2))
 
 
 def test_parameter_selection_leaves_the_test_partition_closed() -> None:
@@ -96,8 +128,16 @@ def test_frozen_split_is_stable() -> None:
 
 
 def test_official_row_is_not_run(tmp_path: Path) -> None:
+    dataset = tmp_path / "dataset.csv"
+    dataset.write_text("segment,value\n", encoding="utf-8")
     absent = official_opssat_row(None)
-    present = official_opssat_row(tmp_path / "dataset.csv")
+    present = official_opssat_row(dataset)
+    closed = "official test partition stays closed in this lab row"
     assert absent["status"] == "not-run"
     assert present["status"] == "not-run"
-    assert present["features"] == "segment_mean over the raw value column (AV1.1 registry pin)"
+    assert absent["reason"] == closed
+    assert present["reason"] == closed
+    assert (
+        present["features"]
+        == "segment_mean over the raw value column (AV1.1 registry pin)"
+    )

@@ -1,6 +1,6 @@
 # 04 - Anomaly Detection and Scientific Validation
 
-**Status:** In progress. Detectors are compared on a synthetic split. No agent variant is scored. This document does not close the phase.
+**Status:** In progress. Detectors are compared on a synthetic split and an OPSSAT-AD validation fold. The official test partition stays closed. No agent variant is scored. This document does not close the phase.
 **Execution:** [04-anomaly-detection-validation/](04-anomaly-detection-validation/)
 
 Measure detection and agent reasoning separately. Publish a comparison that is allowed to show the agent is not better than a simpler baseline.

@@ -147,6 +147,10 @@ def record_baseline_score(
     if isinstance(value, bool) or not math.isfinite(value):
         raise MetricError("a metric value must be a finite number")
     experiment = require_reported_run(experiment_id, code_revision)
+    if experiment.role != "official" or experiment.split_name != "published_train_flag":
+        raise MetricError(
+            "the official hook records an official registry revision only"
+        )
     row: dict[str, str | float | bool] = {
         "experiment_id": experiment.experiment_id,
         "code_revision": experiment.code_revision,

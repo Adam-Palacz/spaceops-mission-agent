@@ -6,7 +6,8 @@ fold only. The 529 test segments stay closed in this stage.
 
 Two registry revisions are in use:
 - the AV1.1 pin: feature ``segment_mean`` over the raw ``value`` column.
-- ``av2-handcrafted``: per-segment handcrafted columns from ``dataset.csv``.
+- ``av2-handcrafted``: exploratory per-segment columns from ``dataset.csv``,
+  added after the first validation and not an official test configuration.
 
 The report holds aggregates. It does not hold segment values or test labels.
 """
@@ -297,6 +298,9 @@ def run_grid(
         "selection_rule": "highest validation F1 over features x detectors; ties keep grid order",
         "selected": {"feature": best_feature, "detector": best_detector},
         "selected_code_revision": selected_revision,
+        "selected_role": "exploratory",
+        "official_code_revision": CODE_REVISION,
+        "grid_role": "exploratory",
         "test_opened": test_part.opened,
         "samples_logged": False,
         "promoted_into_agent": False,
