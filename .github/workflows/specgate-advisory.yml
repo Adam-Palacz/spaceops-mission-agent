@@ -1,0 +1,58 @@
+name: SpecGate Advisory Review (P6 Pilot)
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  specgate-advisory:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Check SpecGate availability
+        id: check
+        env:
+          SPECGATE_TOKEN: ${{ secrets.SPECGATE_READ_TOKEN }}
+        run: |
+          if [ -z "$SPECGATE_TOKEN" ]; then
+            echo "SpecGate P6 pilot: SPECGATE_READ_TOKEN not configured (SpecGate repo is private); skipping CI step."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install pinned SpecGate (deterministic core only)
+        if: steps.check.outputs.available == 'true'
+        env:
+          SPECGATE_TOKEN: ${{ secrets.SPECGATE_READ_TOKEN }}
+        run: |
+          git config --global url."https://x-access-token:${SPECGATE_TOKEN}@github.com/Adam-Palacz/specgate.git".insteadOf "https://github.com/Adam-Palacz/specgate.git"
+          python -m pip install --no-deps "git+https://github.com/Adam-Palacz/specgate.git@bcb4b3667bf8aad0a82df13c0a23745377dc4904"
+
+      - name: Run advisory SpecGate PR review
+        if: steps.check.outputs.available == 'true'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          specgate review \
+            --message "${PR_TITLE}
+
+${PR_BODY}" \
+            --base "$BASE_SHA" \
+            --head "$HEAD_SHA" \
+            --approved-base "$BASE_SHA"

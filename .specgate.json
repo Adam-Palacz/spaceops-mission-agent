@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "task_id_pattern": "AV[0-9]+\\.[0-9]+|RD[0-9]+\\.[0-9]+|EV[0-9]+\\.[0-9]+|NG[0-9]+\\.[0-9]+|BL-[0-9]+",
+  "registry_path": "roadmap/task-registry.json",
+  "source_prefixes": ["roadmap/", "docs/"],
+  "spec_prefixes": ["roadmap/", "docs/"],
+  "policy_prefixes": [".github/", "deploy/policy/"],
+  "policy_files": ["AGENTS.md", "data/mission_registry/egress_approvals.json"]
+}
