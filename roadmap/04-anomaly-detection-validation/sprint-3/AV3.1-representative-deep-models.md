@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Todo |
+| **Status** | Done |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -44,9 +44,9 @@ Gaps for this task:
 
 ## Implementation checklist
 
-- [ ] Write the selection note before adding a framework.
-- [ ] Train only the selected candidates.
-- [ ] Export one ONNX file if EA1 will need it. Otherwise skip export.
+- [x] Write the selection note before adding a framework.
+- [x] Train only the selected candidates.
+- [x] Export one ONNX file if EA1 will need it. Otherwise skip export.
 
 ## Test requirements
 
@@ -71,7 +71,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- A sanitized note under this sprint's future `evidence/` directory: dataset or tool versions, license record, commands, results, and what was torn down.
+- Sanitized note: [evidence/AV3.1-selection-2026-12-22.json](evidence/AV3.1-selection-2026-12-22.json).
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

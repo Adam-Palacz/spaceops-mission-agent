@@ -1,6 +1,6 @@
 # AV4 - Detection pipeline
 
-**Status:** Todo. Not started.
+**Status:** In progress. Windows, incidents, rollback, and drift run in tests. No real agent run is wired.
 
 **Goal:** Turn a selected detector into incidents the existing agent can investigate, with rollback and drift checks.
 

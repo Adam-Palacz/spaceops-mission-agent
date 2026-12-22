@@ -2,6 +2,10 @@
 
 Tracks significant roadmap-level decisions and direction changes.
 
+## 2026-12-22
+
+- Closed AV1.2, AV2.1, and AV3.1. Added a frozen synthetic split and a detector comparison with separate detection and localisation tables. The static threshold is not beaten by any other method on that split. AV5.2 stays Todo and the other phase 04 tasks are In progress. The official OPSSAT-AD file is not-run. No-go is unchanged.
+
 ## 2026-11-27
 
 - Closed AV1.1 with an experiment registry for the published OPSSAT-AD train flag. The split is stratified random. Leaky features are rejected. No model is trained. No-go is unchanged.

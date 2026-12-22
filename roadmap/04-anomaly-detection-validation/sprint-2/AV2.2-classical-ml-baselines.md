@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Todo |
+| **Status** | In progress |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -44,8 +44,8 @@ Gaps for this task:
 
 ## Implementation checklist
 
-- [ ] Implement both models.
-- [ ] Record the feature choice.
+- [x] Implement both models.
+- [x] Record the feature choice.
 - [ ] Produce a metric row through the AV1.2 hook.
 
 ## Test requirements
@@ -71,7 +71,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- A sanitized note under this sprint's future `evidence/` directory: dataset or tool versions, license record, commands, results, and what was torn down.
+- Not closed: the metric row through the AV1.2 hook waits for a run on the official partition.
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

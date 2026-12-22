@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    "AV1.2"
+  ],
+  "result": "official_metric_functions_and_file_backed_hook",
+  "command": "python -m pytest tests/test_validation_av12.py -q",
+  "limits": "No official partition was scored. Synthetic rows use the same metric functions and do not enter the official hook.",
+  "date": "2026-12-22",
+  "raw_samples_stored": false,
+  "external_model": false,
+  "torn_down": "none",
+  "admission_decision": "No-go - remain reference/stage only (unchanged)"
+}

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Todo |
+| **Status** | In progress |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -72,7 +72,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- A sanitized note under this sprint's future `evidence/` directory: dataset or tool versions, license record, commands, results, and what was torn down.
+- Not closed: B2, B3, and B4 have not been run. Lab report so far: [evidence/AV6-lab-report-2026-12-22.json](evidence/AV6-lab-report-2026-12-22.json).
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

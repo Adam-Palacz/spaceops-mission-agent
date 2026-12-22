@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Todo |
+| **Status** | In progress |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -44,8 +44,8 @@ Gaps for this task:
 
 ## Implementation checklist
 
-- [ ] Run the comparison.
-- [ ] Write the selection decision, including a decision to keep no learned model.
+- [x] Run the comparison.
+- [x] Write the selection decision, including a decision to keep no learned model.
 
 ## Test requirements
 
@@ -70,7 +70,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- A sanitized note under this sprint's future `evidence/` directory: dataset or tool versions, license record, commands, results, and what was torn down.
+- Not closed: the official test partition is not scored.
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

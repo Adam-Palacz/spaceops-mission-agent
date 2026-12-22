@@ -1,6 +1,6 @@
 # AV1 - Benchmark method
 
-**Status:** In progress. AV1.1 registers the official OPSSAT-AD split. AV1.2 is not started.
+**Status:** Done. AV1.1 registers the official OPSSAT-AD split. AV1.2 adds the metric functions and the baseline hook.
 
 **Goal:** Freeze datasets, splits, and metrics before any model is trained.
 

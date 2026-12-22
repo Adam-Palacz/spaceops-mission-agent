@@ -17,7 +17,7 @@ autonomy architecture first.
 | 02 | Production Scale | Done | Streaming, Kubernetes, GitOps, GCP, LLM gateway. |
 | 02.5 | Production Readiness | PR4 remaining | Security, reliability, and the only admission decision. |
 | 03 | Real-World Mission Data | In progress | Isolated replay and analysis from at least two distinct missions, plus historical incident cases. |
-| 04 | Anomaly Detection and Scientific Validation | In progress | Detectors and agent scores, kept separate. AV1.1 is registered. |
+| 04 | Anomaly Detection and Scientific Validation | In progress | Detectors and agent scores, kept separate. Detector baselines run on a synthetic split; agent scoring is open. |
 | 05 | Mission Control Integration | Planned | Read-only Yamcs and a public stream. |
 | 06 | Edge AI and Hardware Research | Research | Jetson measurements and the offline model. Not flight readiness. |
 | 07 | External Validation and Productisation | Planned | Paper, review, and a pilot that stays behind admission. |
@@ -35,7 +35,7 @@ autonomy architecture first.
 
 ## What this roadmap does not pretend exists
 
-There is no mission registry, no OPS-SAT or ESA-AD import, no detector interface, no Yamcs
+Phase 03 added a mission registry and a licensed OPS-SAT adapter, and phase 04 added a lab detector interface. There is no Yamcs
 client, no SatNOGS client, no ONNX or TensorRT path, no Jetson runbook, and no benchmark paper.
 Dependabot and the Docker build are not an SBOM or a signed image.
 

@@ -29,6 +29,7 @@ from apps.agent.nodes import (
 from apps.telemetry import get_tracer, get_current_trace_id_hex, init_telemetry
 from apps.replay.metadata import build_replay_metadata, persist_replay_metadata
 from apps.tracing import is_valid_trace_id_hex
+from apps.mission_data.isolation import READONLY_TOOL_PROFILE
 from apps.agent.checkpointing import (
     durable_checkpoint_enabled,
     load_checkpoint,
@@ -260,6 +261,17 @@ def _persist_replay_metadata_best_effort(
         return
 
 
+def pipeline_tool_profile(payload: dict | None) -> str:
+    """Return the restriction a payload asks for.
+
+    A declared profile can only narrow the tools. ``read_only`` is the one
+    profile that exists, so an unknown or malformed value also gets it.
+    """
+    if not isinstance(payload, dict) or "tool_profile" not in payload:
+        return ""
+    return READONLY_TOOL_PROFILE
+
+
 def run_pipeline(
     incident_id: str,
     payload: dict | None = None,
@@ -286,6 +298,9 @@ def run_pipeline(
             "tokens_used": 0,
             "llm_calls_used": 0,
         }
+        tool_profile = pipeline_tool_profile(input_payload)
+        if tool_profile:
+            initial["tool_profile"] = tool_profile
         if durable_checkpoint_enabled():
             try:
                 result = _run_with_durable_checkpoint(
