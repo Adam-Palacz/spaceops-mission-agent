@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In progress |
+| **Status** | Done |
 | **Owner** | Unassigned |
 | **Implements code** | No. This file is a specification only. |
 
@@ -45,8 +45,8 @@ Gaps for this task:
 
 ## Implementation checklist
 
-- [ ] Implement the scorers on synthetic hidden cases.
-- [ ] Keep real cases out of the default CI job.
+- [x] Implement the scorers on synthetic hidden cases.
+- [x] Keep real cases out of the default CI job.
 
 ## Test requirements
 
@@ -73,7 +73,7 @@ Gaps for this task:
 
 ## Required execution evidence
 
-- Not closed: triage, evidence, and escalation scores take supplied counts, and no rubric sample has had human review.
+- Sanitized note: [evidence/AV5.1-scorer-2026-12-22.json](evidence/AV5.1-scorer-2026-12-22.json). Triage, evidence, and escalation are computed from a closed prediction. The deterministic rubric sample is checked by tests. Human review applies later to free-text agent claims.
 - The note must not contain project identifiers, tokens, contact details, or unredacted operational data.
 
 ## Definition of Done

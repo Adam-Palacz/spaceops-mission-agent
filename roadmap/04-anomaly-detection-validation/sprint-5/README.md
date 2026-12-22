@@ -1,6 +1,6 @@
 # AV5 - Agent reasoning benchmark
 
-**Status:** In progress. AV5.1 is In progress. AV5.2 is Todo: no agent run has been scored.
+**Status:** Done. AV5.1 scores synthetic hidden cases. AV5.2 records a local synthetic score. named_public is empty, so this is not a historical public-report result.
 
 **Goal:** Score the current single agent on investigation quality, separate from whether a detector fired.
 

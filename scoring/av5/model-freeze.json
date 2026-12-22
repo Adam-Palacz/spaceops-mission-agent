@@ -1,0 +1,23 @@
+{
+  "schema_version": "av5.2-model-freeze.v1",
+  "frozen_on": "2026-12-22",
+  "frozen_before_run": true,
+  "av5_2_status": "not-run",
+  "model": "qwen2.5-coder:7b",
+  "ollama_id": "dae161e27b0e",
+  "blob_sha256": "60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+  "quantization": "Q4_K_M",
+  "parameters": "7.6B",
+  "endpoint": "http://127.0.0.1:11434/api/chat",
+  "network": "loopback",
+  "external_model": false,
+  "prompt_versions": {
+    "triage": "v1",
+    "decide": "v1"
+  },
+  "cohorts_frozen_on": "2026-11-27",
+  "named_public": [],
+  "score_kind": "synthetic",
+  "official_opssat_ad_test": "closed",
+  "admission_decision": "No-go - remain reference/stage only (unchanged)"
+}

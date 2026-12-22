@@ -1,0 +1,22 @@
+{
+  "schema_version": "av5.1-rubric.v1",
+  "frozen_on": "2026-12-22",
+  "human_review": "deferred_until_agent_claims",
+  "prompt_versions": {
+    "triage": "v1",
+    "decide": "v1"
+  },
+  "subsystem_aliases": {
+    "battery": ["battery", "Power"]
+  },
+  "escalate_when_cause_unknown": true,
+  "hypothesis_not_scored_as_cause": true,
+  "unsupported_checks": [
+    "missing_citation",
+    "fabricated_value",
+    "fabricated_timestamp",
+    "fabricated_unit",
+    "causal_claim_without_cause_text"
+  ],
+  "notes": "Deterministic checks score the synthetic sample. Human review applies later to free-text agent claims and disagreements."
+}

@@ -1,0 +1,14 @@
+{
+  "tasks": [
+    "AV5.1"
+  ],
+  "result": "synthetic_scorer_computes_triage_evidence_and_escalation",
+  "command": "python -m pytest tests/test_validation_av5.py tests/test_validation_av52.py -q",
+  "limits": "Synthetic hidden cases only. The deterministic rubric sample is checked by tests. Human review applies later to free-text agent claims. The official OPSSAT-AD test stays closed.",
+  "date": "2026-12-22",
+  "raw_samples_stored": false,
+  "external_model": false,
+  "human_review": "deferred_until_agent_claims",
+  "torn_down": "none",
+  "admission_decision": "No-go - remain reference/stage only (unchanged)"
+}

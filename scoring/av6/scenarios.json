@@ -1,0 +1,20 @@
+{
+  "schema_version": "av6.scenarios.v1",
+  "frozen_on": "2026-12-22",
+  "detector_split_id": "syn-frozen-v1",
+  "agent_cases": [
+    "rd43-synthetic-known",
+    "rd43-synthetic-unknown"
+  ],
+  "blinded": [
+    "rd43-synthetic-known-blinded",
+    "rd43-synthetic-unknown-blinded"
+  ],
+  "perturbed": [
+    "rd43-synthetic-known-perturbed",
+    "rd43-synthetic-unknown-perturbed"
+  ],
+  "named_public": [],
+  "uses_real_test_set": false,
+  "official_opssat_ad_test": "closed"
+}

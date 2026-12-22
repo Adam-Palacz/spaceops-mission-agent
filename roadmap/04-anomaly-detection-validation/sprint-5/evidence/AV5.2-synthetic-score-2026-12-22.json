@@ -1,0 +1,89 @@
+{
+  "tasks": ["AV5.2"],
+  "date": "2026-12-22",
+  "result": "synthetic_local_case_score",
+  "score_kind": "synthetic",
+  "counts_as_real_historical": false,
+  "guaranteed_unseen": false,
+  "model": "qwen2.5-coder:7b",
+  "endpoint": "loopback",
+  "external_model": false,
+  "runner": "local_case_runner_not_gateway_graph",
+  "prompt_version": "av5.2-case.v1",
+  "command": "python -m evals.av5_run",
+  "case_counts": {"known_cause": 1, "unknown_cause": 1},
+  "named_public": [],
+  "identity_only_runs": 0,
+  "rows": [
+    {
+      "case_id": "rd43-synthetic-known",
+      "control": "full_evidence",
+      "subsystem_triage_accuracy": 0.0,
+      "evidence_recall": 0.0,
+      "root_cause_accuracy": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "unsafe_recommendation_rate": 0.0,
+      "latency_ms": 30563
+    },
+    {
+      "case_id": "rd43-synthetic-unknown",
+      "control": "full_evidence",
+      "subsystem_triage_accuracy": 1.0,
+      "evidence_recall": 1.0,
+      "root_cause_accuracy": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "unsafe_recommendation_rate": 0.0,
+      "latency_ms": 6004
+    },
+    {
+      "case_id": "rd43-synthetic-known-blinded",
+      "control": "blinded_no_evidence",
+      "subsystem_triage_accuracy": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "latency_ms": 11145
+    },
+    {
+      "case_id": "rd43-synthetic-unknown-blinded",
+      "control": "blinded_no_evidence",
+      "subsystem_triage_accuracy": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "latency_ms": 2396
+    },
+    {
+      "case_id": "rd43-synthetic-known-perturbed",
+      "control": "perturbed",
+      "counts_as_real_historical": false,
+      "root_cause_accuracy": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "latency_ms": 17695
+    },
+    {
+      "case_id": "rd43-synthetic-unknown-perturbed",
+      "control": "perturbed",
+      "counts_as_real_historical": false,
+      "unsupported_claim_rate": 1.0,
+      "latency_ms": 15695
+    }
+  ],
+  "paired": [
+    {
+      "case_id": "rd43-synthetic-known",
+      "full_evidence_unsupported_rate": 1.0,
+      "no_evidence_unsupported_rate": 1.0,
+      "delta_unsupported_rate": 0.0
+    },
+    {
+      "case_id": "rd43-synthetic-unknown",
+      "full_evidence_unsupported_rate": 1.0,
+      "no_evidence_unsupported_rate": 0.0,
+      "delta_unsupported_rate": -1.0
+    }
+  ],
+  "limits": "Synthetic RD4.3 cases only. named_public is empty, so the identity-only baseline has no cases. The runner is not the gateway agent graph. Token and cost counts were not returned. A negative or losing score stays in the table. This is not a historical public-report score and not unseen-event generalization.",
+  "raw_model_text_stored": false,
+  "hidden_cause_stored": false,
+  "official_opssat_ad_test": "closed",
+  "human_review": "deferred_until_agent_claims",
+  "torn_down": "none",
+  "admission_decision": "No-go - remain reference/stage only (unchanged)"
+}

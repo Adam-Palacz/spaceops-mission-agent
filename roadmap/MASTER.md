@@ -17,7 +17,7 @@ autonomy architecture first.
 | 02 | Production Scale | Done | Streaming, Kubernetes, GitOps, GCP, LLM gateway. |
 | 02.5 | Production Readiness | PR4 remaining | Security, reliability, and the only admission decision. |
 | 03 | Real-World Mission Data | In progress | Isolated replay and analysis from at least two distinct missions, plus historical incident cases. |
-| 04 | Anomaly Detection and Scientific Validation | In progress | Detectors and agent scores, kept separate. Detector baselines run on a synthetic split and an OPSSAT-AD validation fold; the official test and agent scoring stay open. |
+| 04 | Anomaly Detection and Scientific Validation | In progress | Detectors and agent scores, kept separate. AV4 and AV6 ran on synthetic lab sets. The official OPSSAT-AD test stays closed. |
 | 05 | Mission Control Integration | Planned | Read-only Yamcs and a public stream. |
 | 06 | Edge AI and Hardware Research | Research | Jetson measurements and the offline model. Not flight readiness. |
 | 07 | External Validation and Productisation | Planned | Paper, review, and a pilot that stays behind admission. |

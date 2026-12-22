@@ -1,0 +1,19 @@
+{
+  "active_id": "v2",
+  "entries": [
+    {
+      "model_id": "v1",
+      "dataset_id": "synthetic-stand-in",
+      "metric_snapshot": {"f1": 0.5},
+      "previous_id": null,
+      "weights": [1.0]
+    },
+    {
+      "model_id": "v2",
+      "dataset_id": "synthetic-stand-in",
+      "metric_snapshot": {"f1": 0.6},
+      "previous_id": "v1",
+      "weights": [2.0]
+    }
+  ]
+}
