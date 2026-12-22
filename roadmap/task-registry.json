@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "tasks": {
+    "RD1.3": {
+      "RD-13": "roadmap/specgate-pilot.md"
+    },
+    "AV1.1": {
+      "AV-11": "roadmap/specgate-pilot.md"
+    },
+    "AV1.2": {
+      "AV-12": "roadmap/specgate-pilot.md"
+    },
+    "AV2.1": {
+      "AV-21": "roadmap/specgate-pilot.md"
+    },
+    "AV2.2": {
+      "AV-22": "roadmap/specgate-pilot.md"
+    },
+    "AV3.1": {
+      "AV-31": "roadmap/specgate-pilot.md"
+    },
+    "AV3.2": {
+      "AV-32": "roadmap/specgate-pilot.md"
+    },
+    "AV4.1": {
+      "AV-41": "roadmap/specgate-pilot.md"
+    },
+    "AV4.2": {
+      "AV-42": "roadmap/specgate-pilot.md"
+    },
+    "AV5.1": {
+      "AV-51": "roadmap/specgate-pilot.md"
+    },
+    "AV5.2": {
+      "AV-52": "roadmap/specgate-pilot.md"
+    },
+    "AV6.1": {
+      "AV-61": "roadmap/specgate-pilot.md"
+    },
+    "AV6.2": {
+      "AV-62": "roadmap/specgate-pilot.md"
+    }
+  }
+}
