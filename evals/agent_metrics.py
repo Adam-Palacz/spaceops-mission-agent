@@ -436,8 +436,8 @@ def _evidence_from_payload(payload: Mapping[str, Any]) -> list[ToolEvidence]:
 def _predicted_evidence_ids(
     payload: Mapping[str, Any], evidence: Sequence[ToolEvidence]
 ) -> list[str]:
-    raw = payload.get("evidence_ids")
-    if raw:
+    if "evidence_ids" in payload:
+        raw = payload.get("evidence_ids") or []
         return [str(item) for item in raw]
     return [item.evidence_id for item in evidence]
 

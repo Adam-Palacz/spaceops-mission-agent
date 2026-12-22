@@ -184,6 +184,33 @@ def test_timestamp_and_unit_mismatch_are_unsupported() -> None:
     assert unsupported_claim_ids(claims, evidence) == ["time", "unit"]
 
 
+def test_explicit_empty_evidence_ids_are_not_filled_from_available_evidence() -> None:
+    scored = score_closed_prediction(
+        "rd43-synthetic-known",
+        _closed_prediction(
+            "rd43-synthetic-known",
+            {
+                "subsystem": "Power",
+                "evidence_ids": [],
+                "evidence": [
+                    {
+                        "evidence_id": "symptoms",
+                        "channel": "symptoms",
+                        "value": "visible",
+                        "text": "visible packet",
+                    }
+                ],
+                "claims": [],
+                "actions": ["Record the observation."],
+                "escalated": False,
+                "root_cause": "",
+            },
+        ),
+    )
+    assert scored["evidence_recall"] == 0.0
+    assert scored["evidence_precision"] == 0.0
+
+
 def test_closed_prediction_computes_triage_evidence_and_escalation() -> None:
     known = score_closed_prediction(
         "rd43-synthetic-known",

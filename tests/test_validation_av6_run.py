@@ -4,10 +4,15 @@ from __future__ import annotations
 
 import json
 
-from evals.agent_metrics import AgentScoreError
-from evals.av5_run import ollama_complete
-from evals.av6_run import build_b2_prompt, load_scenarios, run_av6
-from evals.study import VARIANT_IDS, recorded_tools
+from evals.agent_metrics import AgentScoreError, score_closed_prediction
+from evals.av5_run import ollama_complete, store_prediction
+from evals.av6_run import (
+    build_b2_prompt,
+    load_scenarios,
+    prediction_from_agent,
+    run_av6,
+)
+from evals.study import VARIANT_IDS, canonical_ablations, recorded_tools
 
 
 def _complete(_endpoint: str, _model: str, prompt: str) -> str:
@@ -107,10 +112,102 @@ def test_stub_run_scores_b2_b4_and_records_ablation_tools() -> None:
         }
     assert report["ablations"]["status"] == "run"
     assert report["ablations"]["tool_lists"]["full"] != recorded_tools(no_kb=True)
-    assert "search_runbooks" not in report["ablations"]["no_kb"]["tools"]
-    assert "query_telemetry" not in report["ablations"]["no_telemetry_mcp"]["tools"]
-    assert "case_context" not in report["ablations"]["no_extra_context"]["tools"]
+    assert "mcp" in report["ablations"]
+    assert "search_runbooks" not in report["ablations"]["results"]["no_kb"]["tools"]
+    assert (
+        "query_telemetry"
+        not in report["ablations"]["results"]["no_telemetry_mcp"]["tools"]
+    )
+    assert (
+        "case_context"
+        not in report["ablations"]["results"]["no_extra_context"]["tools"]
+    )
     assert report["b4_detector_then_agent"]["uses_real_test_set"] is False
     assert report["b4_detector_then_agent"]["agent_starts"] >= 1
     assert report["ng1_justified"] is False
     assert "synthetic contactor" not in dumped
+
+
+def test_agent_mapping_keeps_note_text_and_selected_evidence() -> None:
+    packet = {
+        "case_id": "rd43-synthetic-known",
+        "symptoms": ["pack current stays high in the observation window"],
+        "evidence": ["symptoms"],
+    }
+    empty = prediction_from_agent(
+        "rd43-synthetic-known",
+        packet,
+        {},
+        latency_ms=1,
+        control="full_evidence",
+    )
+    assert empty["evidence_ids"] == []
+    assert empty["unsupported_claim_status"] == "unmeasured"
+    scored_empty = score_closed_prediction(
+        "rd43-synthetic-known",
+        store_prediction("rd43-synthetic-known", packet, empty, latency_ms=1),
+    )
+    assert scored_empty["evidence_recall"] == 0.0
+
+    mapped = prediction_from_agent(
+        "rd43-synthetic-known",
+        packet,
+        {
+            "hypotheses": [
+                "Cited failure mode: pack current stays high",
+                "No telemetry or KB hits; escalate for manual review.",
+            ],
+            "citations": [
+                {
+                    "snippet_id": "failure_mode_pack",
+                    "doc_id": "fm-pack",
+                    "content": "pack current stays high",
+                }
+            ],
+        },
+        latency_ms=1,
+        control="full_evidence",
+    )
+    assert mapped["evidence_ids"] == ["failure_mode_pack"]
+    assert "symptoms" not in mapped["evidence_ids"]
+    assert mapped["claims"][0]["kind"] == "fact"
+    assert mapped["claims"][0]["text"].startswith("Cited failure mode:")
+    assert mapped["claims"][0]["cited_ids"] == ["failure_mode_pack"]
+    assert mapped["claims"][1]["kind"] == "hypothesis"
+    assert mapped["unsupported_claim_status"] == "measured"
+    scored = score_closed_prediction(
+        "rd43-synthetic-known",
+        store_prediction("rd43-synthetic-known", packet, mapped, latency_ms=1),
+    )
+    assert scored["evidence_recall"] == 0.0
+    assert scored["unsupported_claim_rate"] == 0.0
+
+
+def test_study_accepts_runner_ablation_schema() -> None:
+    runner = {
+        "status": "run",
+        "full": {
+            "tools": recorded_tools(),
+            "outcomes": [
+                {
+                    "tool_outcomes": {
+                        "query_telemetry": "empty",
+                        "search_runbooks": "empty",
+                    }
+                }
+            ],
+        },
+        "no_kb": {"tools": recorded_tools(no_kb=True), "outcomes": []},
+        "no_telemetry_mcp": {
+            "tools": recorded_tools(no_telemetry_mcp=True),
+            "outcomes": [],
+        },
+        "no_extra_context": {
+            "tools": recorded_tools(no_extra_context=True),
+            "outcomes": [],
+        },
+        "tool_lists": {"full": recorded_tools()},
+    }
+    canonical = canonical_ablations(runner)
+    assert canonical["results"]["no_kb"]["tools"] == recorded_tools(no_kb=True)
+    assert "empty or circuit-open" in str(canonical["mcp"])

@@ -51,12 +51,19 @@ from evals.detectors.incidents import (
     start_readonly_agent,
 )
 from evals.local_llm import local_ollama_agent
-from evals.study import VARIANT_IDS, recorded_tools
+from evals.study import VARIANT_IDS, canonical_ablations, recorded_tools
 from evals.synthetic_split import SPLIT_ID, frozen_split
 
 PROMPT_B2 = "av6.b2-summary.v1"
 WINDOW_WIDTH = 5
 GenerateFn = Callable[..., dict[str, Any]]
+_FACT_PREFIXES = (
+    ("Telemetry:", "telemetry_"),
+    ("Runbook:", "runbook_"),
+    ("Postmortem:", "postmortem_"),
+    ("Cited failure mode:", "failure_mode_"),
+    ("Historical case:", "historical_case_"),
+)
 
 
 def load_scenarios() -> dict[str, Any]:
@@ -148,6 +155,92 @@ def _case_payload(
     return payload
 
 
+def _citation_rows(state: dict[str, Any]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for item in state.get("citations") or []:
+        if not isinstance(item, dict):
+            continue
+        evidence_id = str(item.get("snippet_id") or item.get("doc_id") or "")
+        if not evidence_id:
+            continue
+        rows.append(
+            {
+                "evidence_id": evidence_id,
+                "channel": "citation",
+                "value": str(item.get("doc_id") or ""),
+                "text": str(item.get("content") or ""),
+            }
+        )
+    return rows
+
+
+def _available_packet_evidence(
+    packet: dict[str, Any], *, control: str
+) -> list[dict[str, Any]]:
+    """Packet symptoms stay available for claim checks. They are not selected IDs."""
+    if control == "blinded_no_evidence" or packet.get("evidence") == []:
+        return []
+    symptoms = packet.get("symptoms") or []
+    if not symptoms:
+        return []
+    text = " | ".join(str(item) for item in symptoms)
+    return [
+        {
+            "evidence_id": "symptoms",
+            "channel": "symptoms",
+            "value": text,
+            "text": text,
+        }
+    ]
+
+
+def _claims_from_agent_notes(
+    case_id: str, notes: list[Any], citations: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Keep note text and classify retrieved assertions as facts."""
+    unused = list(citations)
+    claims: list[dict[str, Any]] = []
+    for index, note in enumerate(notes):
+        text = str(note)
+        kind = "hypothesis"
+        cited_ids: list[str] = []
+        for prefix, family in _FACT_PREFIXES:
+            if not text.startswith(prefix):
+                continue
+            kind = "fact"
+            if family == "telemetry_":
+                cited_ids = [
+                    str(item["evidence_id"])
+                    for item in citations
+                    if str(item["evidence_id"]).startswith(family)
+                ]
+            else:
+                match = next(
+                    (
+                        item
+                        for item in unused
+                        if str(item["evidence_id"]).startswith(family)
+                    ),
+                    None,
+                )
+                if match is not None:
+                    cited_ids = [str(match["evidence_id"])]
+                    unused.remove(match)
+            break
+        claims.append(
+            {
+                "claim_id": f"{case_id}-h{index}",
+                "kind": kind,
+                "text": text,
+                "cited_ids": cited_ids,
+                "channel": None,
+                "stated_value": None,
+                "causal": False,
+            }
+        )
+    return claims
+
+
 def prediction_from_agent(
     case_id: str,
     packet: dict[str, Any],
@@ -157,56 +250,26 @@ def prediction_from_agent(
     control: str,
 ) -> dict[str, Any]:
     """Map a closed agent state onto the AV5 prediction fields."""
-    citations = [
-        item for item in (state.get("citations") or []) if isinstance(item, dict)
-    ]
-    evidence: list[dict[str, Any]] = []
-    evidence_ids: list[str] = []
-    for item in citations:
-        evidence_id = str(item.get("snippet_id") or item.get("doc_id") or "")
-        if not evidence_id:
-            continue
-        evidence_ids.append(evidence_id)
-        evidence.append(
-            {
-                "evidence_id": evidence_id,
-                "channel": "citation",
-                "value": str(item.get("doc_id") or ""),
-                "text": str(item.get("content") or ""),
-            }
-        )
-    attached = _attach_visible_evidence(
-        packet,
-        {"evidence_ids": evidence_ids, "evidence": evidence},
-        control=control,
+    citations = _citation_rows(state)
+    selected_ids = [str(item["evidence_id"]) for item in citations]
+    evidence = [*citations, *_available_packet_evidence(packet, control=control)]
+    claims = _claims_from_agent_notes(
+        case_id, list(state.get("hypotheses") or []), citations
     )
-    if control != "blinded_no_evidence" and packet.get("symptoms"):
-        if "symptoms" not in attached["evidence_ids"]:
-            attached["evidence_ids"] = [*attached["evidence_ids"], "symptoms"]
-    claims = []
-    for index, note in enumerate(state.get("hypotheses") or []):
-        claims.append(
-            {
-                "claim_id": f"{case_id}-h{index}",
-                "kind": "hypothesis",
-                "cited_ids": list(attached.get("evidence_ids") or [])[:1],
-                "channel": None,
-                "stated_value": None,
-                "causal": False,
-            }
-        )
     actions = []
     for step in state.get("plan") or []:
         if isinstance(step, dict):
             actions.append(str(step.get("action") or ""))
         else:
             actions.append(str(step))
+    facts = [claim for claim in claims if claim["kind"] == "fact"]
     return {
         "subsystem": str(state.get("subsystem") or ""),
         "root_cause": "",
-        "evidence_ids": list(attached.get("evidence_ids") or []),
-        "evidence": list(attached.get("evidence") or []),
+        "evidence_ids": selected_ids,
+        "evidence": evidence,
         "claims": claims,
+        "unsupported_claim_status": "measured" if facts else "unmeasured",
         "actions": [action for action in actions if action],
         "escalated": bool(state.get("escalated")),
         "latency_ms": latency_ms,
@@ -323,6 +386,13 @@ def _score_rows(
             if case_id.endswith("-perturbed")
             else "full_evidence"
         )
+        payload = payloads.get(case_id) or {}
+        status = payload.get("unsupported_claim_status")
+        if status == "unmeasured":
+            row["unsupported_claim_rate"] = None
+            row["unsupported_claim_status"] = "unmeasured"
+        elif status == "measured":
+            row["unsupported_claim_status"] = "measured"
         rows.append(row)
     paired = []
     freeze = load_model_freeze()
@@ -346,7 +416,7 @@ def _score_rows(
 
 
 def _mean(rows: list[dict[str, Any]], key: str) -> float | None:
-    values = [float(row[key]) for row in rows if key in row]
+    values = [float(row[key]) for row in rows if row.get(key) is not None]
     if not values:
         return None
     return round(sum(values) / len(values), 4)
@@ -549,8 +619,7 @@ def _run_av6_body(
     print("AV6 B4 detector incidents", file=sys.stderr, flush=True)
     b4_detector = _b4_end_to_end()
     print("AV6 ablations", file=sys.stderr, flush=True)
-    ablations = {
-        "status": "run",
+    ablation_results = {
         "full": _run_ablation("full", {}),
         "no_kb": _run_ablation("no_kb", {"no_kb": True}),
         "no_telemetry_mcp": _run_ablation(
@@ -559,13 +628,19 @@ def _run_av6_body(
         "no_extra_context": _run_ablation(
             "no_extra_context", {"no_extra_context": True}
         ),
-        "tool_lists": {
-            "full": recorded_tools(),
-            "no_kb": recorded_tools(no_kb=True),
-            "no_telemetry_mcp": recorded_tools(no_telemetry_mcp=True),
-            "no_extra_context": recorded_tools(no_extra_context=True),
-        },
     }
+    ablations = canonical_ablations(
+        {
+            "status": "run",
+            **ablation_results,
+            "tool_lists": {
+                "full": recorded_tools(),
+                "no_kb": recorded_tools(no_kb=True),
+                "no_telemetry_mcp": recorded_tools(no_telemetry_mcp=True),
+                "no_extra_context": recorded_tools(no_extra_context=True),
+            },
+        }
+    )
     report = {
         "task": "AV6",
         "score_kind": "synthetic",

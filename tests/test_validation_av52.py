@@ -29,7 +29,7 @@ def _stub(_endpoint: str, _model: str, prompt: str) -> str:
     packet = json.loads(prompt.split("packet: ", 1)[1].split("\n", 1)[0])
     case_id = str(packet.get("case_id") or "")
     unknown = "unknown" in case_id
-    no_evidence = packet.get("evidence") == [] or packet.get("mission_id") is None
+    no_evidence = packet.get("evidence") == [] or not packet.get("symptoms")
     payload = {
         "subsystem": "" if unknown or no_evidence else "Power",
         "root_cause": "" if unknown or no_evidence else "stubbed cause",

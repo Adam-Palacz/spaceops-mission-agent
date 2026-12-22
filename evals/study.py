@@ -45,6 +45,7 @@ VARIANT_IDS = {
     "B4": "av6-b4-detector-then-agent",
 }
 BLANK = "no eligible local model configured; blank cell, not an imputed win"
+ABLATION_NAMES = ("full", "no_kb", "no_telemetry_mcp", "no_extra_context")
 LIVE_AV6 = (
     REPO_ROOT
     / "roadmap"
@@ -71,6 +72,37 @@ LIMITATIONS = (
     "baseline is allowed to win, and a blank model cell is not a win for the "
     "agent."
 )
+
+
+def _mcp_note(results: dict[str, Any]) -> str:
+    outcomes: list[str] = []
+    for name in ABLATION_NAMES:
+        block = results.get(name) or {}
+        for row in block.get("outcomes") or []:
+            outcomes.extend(
+                str(value) for value in (row.get("tool_outcomes") or {}).values()
+            )
+    if any(value in {"empty", "failure"} for value in outcomes):
+        return "telemetry and KB calls returned empty or circuit-open in this lab run"
+    return "telemetry and KB calls returned hits in this lab run"
+
+
+def canonical_ablations(ablations: dict[str, Any]) -> dict[str, Any]:
+    """Accept the runner schema and the committed study schema."""
+    if "results" in ablations and "mcp" in ablations:
+        return {
+            "status": ablations.get("status") or "run",
+            "mcp": ablations["mcp"],
+            "tool_lists": ablations.get("tool_lists") or {},
+            "results": ablations["results"],
+        }
+    results = {name: ablations[name] for name in ABLATION_NAMES}
+    return {
+        "status": ablations.get("status") or "run",
+        "mcp": ablations.get("mcp") or _mcp_note(results),
+        "tool_lists": ablations.get("tool_lists") or {},
+        "results": results,
+    }
 
 
 def recorded_tools(
@@ -181,6 +213,11 @@ def load_live_av6(path: Path = LIVE_AV6) -> dict[str, Any] | None:
     if payload.get("external_model") is not False:
         raise ValueError("AV6 live evidence must stay on the local model")
     return payload
+
+
+def _live_ablations(live: dict[str, Any]) -> dict[str, Any]:
+    """Read committed evidence or a fresh runner report."""
+    return canonical_ablations(live["ablations"])
 
 
 def _known_full_row(live: dict[str, Any], variant: str) -> dict[str, Any]:
@@ -333,8 +370,8 @@ def build_phase_report() -> dict[str, object]:
                 "no_telemetry_mcp": recorded_tools(no_telemetry_mcp=True),
                 "no_extra_context": recorded_tools(no_extra_context=True),
             },
-            "mcp": None if live is None else live["ablations"]["mcp"],
-            "results": None if live is None else live["ablations"]["results"],
+            "mcp": None if live is None else _live_ablations(live)["mcp"],
+            "results": None if live is None else _live_ablations(live)["results"],
         },
         "backends": backend_rows(),
         "limitations": LIMITATIONS,
